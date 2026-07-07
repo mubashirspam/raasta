@@ -18,6 +18,8 @@ import {
   Sparkles,
   Globe,
   X,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 interface JobPosition {
@@ -115,20 +117,18 @@ export default function CareerPageContent({
   const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(null);
   const [batchStartIndex, setBatchStartIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(4);
+  const [activeHero, setActiveHero] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [isMobileHero, setIsMobileHero] = useState(false);
 
-  // Office images → hero marquee
+  // Office images → hero coverflow
   const rawOfficeImages = careerGallery
     .filter((item) => item.category === "office")
     .sort((a, b) => a.order - b.order)
     .map((item) => ({ url: item.image?.asset?.url, alt: item.title }))
     .filter((img): img is { url: string; alt: string } => typeof img.url === "string");
 
-  const heroMarqueeBase = rawOfficeImages.length >= 2 ? rawOfficeImages : defaultImages;
-  // Repeat to fill marquee (need ≥8 for seamless loop on wide screens)
-  const heroMarqueeImages = Array.from(
-    { length: Math.ceil(8 / heroMarqueeBase.length) },
-    () => heroMarqueeBase
-  ).flat();
+  const heroImages = rawOfficeImages.length >= 2 ? rawOfficeImages : defaultImages;
 
   // Culture images for accordion (non-office)
   const cultureImages =
@@ -159,6 +159,23 @@ export default function CareerPageContent({
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
+
+  // Responsive coverflow sizing
+  useEffect(() => {
+    const update = () => setIsMobileHero(window.innerWidth < 768);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  // Auto-advance hero coverflow
+  useEffect(() => {
+    if (heroImages.length <= 1 || heroPaused) return;
+    const interval = setInterval(() => {
+      setActiveHero((prev) => (prev + 1) % heroImages.length);
+    }, 3200);
+    return () => clearInterval(interval);
+  }, [heroImages.length, heroPaused]);
 
   // Auto-advance accordion + batch swap when a full cycle completes
   useEffect(() => {
@@ -316,38 +333,76 @@ export default function CareerPageContent({
           </motion.div>
         </div>
 
-        {/* Arch Image Marquee — scrolls left to right */}
-        <div className="relative z-10">
-          {/* Fade edges */}
-          <div className="absolute top-0 left-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-[#FAFAF9] to-transparent z-10 pointer-events-none" />
-          <div className="absolute top-0 right-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[#FAFAF9] to-transparent z-10 pointer-events-none" />
-
-          <motion.div
-            className="flex gap-1.5 md:gap-2 w-max"
-            animate={{ x: ["-50%", "0%"] }}
-            transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+        {/* 3D Coverflow — landscape-framed, auto-advancing */}
+        <div
+          className="relative z-10 pt-6 pb-16 md:pb-24"
+          onMouseEnter={() => setHeroPaused(true)}
+          onMouseLeave={() => setHeroPaused(false)}
+        >
+          <div
+            className="relative mx-auto flex items-center justify-center h-64 sm:h-80 md:h-[420px]"
+            style={{ perspective: "1600px" }}
           >
-            {[...heroMarqueeImages, ...heroMarqueeImages].map((img, idx) => {
-              // Alternate top-left and top-right rounded for a varied look
-              const radius =
-                idx % 2 === 0
-                  ? "70px 16px 16px 16px"
-                  : "16px 70px 16px 16px";
+            {heroImages.map((img, idx) => {
+              const n = heroImages.length;
+              let offset = idx - activeHero;
+              offset = ((offset % n) + n) % n;
+              if (offset > n / 2) offset -= n;
+              const abs = Math.abs(offset);
+              if (abs > 2) return null;
+
+              const isActive = offset === 0;
+              const spacing = isMobileHero ? 160 : 300;
+              const cardW = isMobileHero ? 260 : 520;
+              const cardH = isMobileHero ? 165 : 320;
+
               return (
-                <div
-                  key={idx}
-                  className="flex-shrink-0 w-32 md:w-52 h-60 md:h-[400px] overflow-hidden bg-slate-100 group"
-                  style={{ borderRadius: radius }}
+                <motion.div
+                  key={`${img.url}-${idx}`}
+                  className="absolute rounded-[28px] overflow-hidden shadow-2xl bg-slate-200 cursor-pointer ring-1 ring-black/5"
+                  style={{ width: cardW, height: cardH }}
+                  animate={{
+                    x: offset * spacing,
+                    scale: isActive ? 1 : 1 - abs * 0.16,
+                    rotateY: isActive ? 0 : offset > 0 ? -30 : 30,
+                    opacity: 1 - abs * 0.32,
+                    zIndex: 20 - abs,
+                    filter: isActive ? "brightness(1)" : "brightness(0.72)",
+                  }}
+                  transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                  onClick={() => setActiveHero(idx)}
                 >
                   <img
                     src={img.url}
                     alt={img.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    draggable={false}
+                    className="w-full h-full object-cover"
                   />
-                </div>
+                </motion.div>
               );
             })}
-          </motion.div>
+
+            {heroImages.length > 1 && (
+              <>
+                <button
+                  aria-label="Previous photo"
+                  onClick={() =>
+                    setActiveHero((p) => (p - 1 + heroImages.length) % heroImages.length)
+                  }
+                  className="absolute left-1 md:left-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/85 backdrop-blur shadow-lg flex items-center justify-center text-slate-700 hover:bg-white hover:scale-110 transition-all"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  aria-label="Next photo"
+                  onClick={() => setActiveHero((p) => (p + 1) % heroImages.length)}
+                  className="absolute right-1 md:right-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-white/85 backdrop-blur shadow-lg flex items-center justify-center text-slate-700 hover:bg-white hover:scale-110 transition-all"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </section>
 
