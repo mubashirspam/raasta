@@ -340,7 +340,7 @@ export default function CareerPageContent({
           onMouseLeave={() => setHeroPaused(false)}
         >
           <div
-            className="relative mx-auto flex items-center justify-center h-64 sm:h-80 md:h-[420px]"
+            className="relative mx-auto flex items-center justify-center h-64 sm:h-80 md:h-[340px]"
             style={{ perspective: "1600px" }}
           >
             {heroImages.map((img, idx) => {
@@ -352,9 +352,9 @@ export default function CareerPageContent({
               if (abs > 2) return null;
 
               const isActive = offset === 0;
-              const spacing = isMobileHero ? 160 : 300;
-              const cardW = isMobileHero ? 260 : 520;
-              const cardH = isMobileHero ? 165 : 320;
+              const spacing = isMobileHero ? 160 : 230;
+              const cardW = isMobileHero ? 260 : 400;
+              const cardH = isMobileHero ? 165 : 248;
 
               return (
                 <motion.div
@@ -378,6 +378,18 @@ export default function CareerPageContent({
                     draggable={false}
                     className="w-full h-full object-cover"
                   />
+                  {isActive && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.15 }}
+                      className="absolute inset-x-0 bottom-0 p-3 md:p-4 bg-gradient-to-t from-black/70 to-transparent"
+                    >
+                      <p className="text-white text-xs md:text-sm font-semibold truncate">
+                        {img.alt}
+                      </p>
+                    </motion.div>
+                  )}
                 </motion.div>
               );
             })}

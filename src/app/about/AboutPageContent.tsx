@@ -31,10 +31,16 @@ interface TeamMember {
 
 interface TeamMembersBySection {
   founders: TeamMember[];
+
   management: TeamMember[];
+
   media: TeamMember[];
+
   elite_agents: TeamMember[];
+
   sales: TeamMember[];
+
+  business_development_managers: TeamMember[];
 }
 
 interface AboutPageContentProps {
@@ -178,6 +184,7 @@ export default function AboutPageContent({
   );
   const [salesVisible, setSalesVisible] = useState(MOBILE_ITEMS_PER_PAGE);
   const [mediaVisible, setMediaVisible] = useState(MOBILE_ITEMS_PER_PAGE);
+  const [bdmVisible, setBdmVisible] = useState(MOBILE_ITEMS_PER_PAGE);
 
   // Track if initial check has been done
   const [initialized, setInitialized] = useState(false);
@@ -195,6 +202,7 @@ export default function AboutPageContent({
         setEliteAgentsVisible(initialCount);
         setSalesVisible(initialCount);
         setMediaVisible(initialCount);
+        setBdmVisible(initialCount);
         setInitialized(true);
       }
     };
@@ -223,6 +231,10 @@ export default function AboutPageContent({
 
   const handleShowMoreMedia = () => {
     setMediaVisible((prev) => prev + getItemsPerLoad());
+  };
+
+  const handleShowMoreBdm = () => {
+    setBdmVisible((prev) => prev + getItemsPerLoad());
   };
 
   return (
@@ -726,6 +738,130 @@ export default function AboutPageContent({
         </div>
       </section>
 
+      {/* Business Development Managers */}
+      <section className="py-10 md:py-0 md:pb-10 bg-slate-50">
+        <div className="max-w-9xl mx-auto px-3 md:px-12">
+          <div className="relative rounded-3xl md:rounded-[2.5rem] overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-violet-50 via-purple-50 to-fuchsia-50" />
+            <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width=%2740%27%20height=%2740%27%20viewBox=%270%200%2040%2040%27%20xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cg%20fill=%27none%27%20fill-rule=%27evenodd%27%3E%3Cg%20fill=%27%238b5cf6%27%20fill-opacity=%270.06%27%3E%3Cpath%20d=%27M0%2040L40%200H20L0%2020M40%2040V20L20%2040%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]" />
+
+            <div className="relative z-10 px-2 pt-6 pb-2  md:p-12">
+              <SectionHeader
+                badge="BDM"
+                badgeIcon={<Handshake size={14} />}
+                title="Strategy, Leadership &"
+                titleHighlight="Growth Vision"
+                gradientFrom="from-violet-500"
+                gradientTo="to-purple-500"
+              />
+
+              <div className="hidden md:block max-w-4xl mx-auto text-center mb-12 space-y-5">
+                <p className="text-slate-700 text-lg leading-relaxed">
+                  At Raasta Realty, our Business Development Managers are the
+                  driving force behind the company's continued growth and market
+                  expansion. They build strong developer relationships,
+                  identify high-potential opportunities, and guide our teams
+                  with strategic direction.
+                </p>
+                <p className="text-slate-700 text-lg leading-relaxed">
+                  With deep market knowledge, leadership, and a forward-thinking
+                  approach, our BDMs connect the right projects with the right
+                  people while strengthening Raasta's presence across the UAE
+                  real estate market.
+                </p>
+                <p className="text-slate-700 text-lg leading-relaxed">
+                  Focused on innovation, collaboration, and sustainable success,
+                  they are not only building business—they are shaping Raasta's
+                  next chapter.
+                </p>
+                <p className="text-slate-700 text-lg leading-relaxed font-semibold">
+                  They lead with vision, create opportunities, and shape the
+                  next era of Raasta Realty.
+                </p>
+              </div>
+
+              <div className="md:hidden max-w-4xl mx-auto text-center mb-8">
+                <div className="space-y-4 text-slate-700 text-base leading-relaxed">
+                  <p>
+                    At Raasta Realty, our Business Development Managers are the
+                    driving force behind the company's continued growth and
+                    market expansion.
+                  </p>
+
+                  <details className="group">
+                    <summary className="list-none text-sm font-semibold text-violet-600 cursor-pointer flex items-center justify-center gap-1 mt-3">
+                      <span className="group-open:hidden">Read more</span>
+                      <span className="hidden group-open:inline">
+                        Show less
+                      </span>
+                      <ArrowRight
+                        size={14}
+                        className="group-open:rotate-90 transition-transform"
+                      />
+                    </summary>
+                    <div className="mt-4 space-y-4 animate-fadeIn">
+                      <p>
+                        They build strong developer relationships, identify
+                        high-potential opportunities, and guide our teams with
+                        strategic direction.
+                      </p>
+                      <p>
+                        With deep market knowledge, leadership, and a
+                        forward-thinking approach, our BDMs connect the right
+                        projects with the right people while strengthening
+                        Raasta's presence across the UAE real estate market.
+                      </p>
+                      <p>
+                        Focused on innovation, collaboration, and sustainable
+                        success, they are not only building business—they are
+                        shaping Raasta's next chapter.
+                      </p>
+                      <p className="font-semibold">
+                        They lead with vision, create opportunities, and shape
+                        the next era of Raasta Realty.
+                      </p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-3">
+                {teamMembers.business_development_managers.length > 0 ? (
+                  teamMembers.business_development_managers
+                    .slice(0, bdmVisible)
+                    .map((member, index) => (
+                      <TeamMemberCard
+                        key={member._id}
+                        member={member}
+                        index={index}
+                        gradientColor="violet"
+                      />
+                    ))
+                ) : (
+                  <div className="col-span-full text-center py-12">
+                    <p className="text-slate-500 text-lg">
+                      Team members will appear here once added to Sanity CMS.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {teamMembers.business_development_managers.length > bdmVisible && (
+                <div className="flex justify-center mt-6">
+                  <button
+                    onClick={handleShowMoreBdm}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-violet-500 to-purple-500 text-white font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300"
+                  >
+                    Show More
+                    <ArrowRight size={16} />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-10 md:py-0 bg-slate-50">
         <div className="max-w-9xl mx-auto px-3 md:px-12">
           <div className="relative rounded-3xl md:rounded-[2.5rem] overflow-hidden">
@@ -734,41 +870,36 @@ export default function AboutPageContent({
 
             <div className="relative z-10 px-2 pt-6 pb-2  md:p-12">
               <SectionHeader
-                badge="Elite Agents"
+                badge="LER"
                 badgeIcon={<Award size={14} />}
-                title="Expertise, Trust &"
-                titleHighlight="Market Intelligence"
+                title="The Power Behind"
+                titleHighlight="Every Opportunity"
                 gradientFrom="from-amber-500"
                 gradientTo="to-orange-500"
               />
 
               <div className="hidden md:block max-w-4xl mx-auto text-center mb-12 space-y-5">
                 <p className="text-slate-700 text-lg leading-relaxed">
-                  At Raasta Realty, our Elite Agents represent expertise, market
-                  intelligence, and trust within Dubai's dynamic real estate
-                  environment. They guide clients through high-value decisions
-                  with clarity, professionalism, and a strong understanding of
-                  market movements.
+                  Raasta Realty's LER team stands at the forefront of client
+                  engagement and business growth. With strong communication,
+                  consistent follow-ups, and deep knowledge of Dubai real
+                  estate, they identify serious clients, understand their goals,
+                  and connect them with the right investment opportunities.
                 </p>
                 <p className="text-slate-700 text-lg leading-relaxed">
-                  Focused on strategy rather than pressure, our Elite Agents
-                  align the right opportunities with individual goals. Every
-                  interaction is driven by transparency, precision, and
-                  long-term value creation.
+                  They transform enquiries into relationships, relationships
+                  into trust, and trust into successful business.
                 </p>
                 <p className="text-slate-700 text-lg leading-relaxed font-semibold">
-                  They act as trusted partners, protecting client interests
-                  while delivering confident, informed real estate guidance at
-                  every stage.
+                  Creating connections. Building trust. Driving Raasta forward.
                 </p>
               </div>
 
               <div className="md:hidden max-w-4xl mx-auto text-center mb-8">
                 <div className="space-y-4 text-slate-700 text-base leading-relaxed">
                   <p>
-                    At Raasta Realty, our Elite Agents represent expertise,
-                    market intelligence, and trust within Dubai's dynamic real
-                    estate environment.
+                    Raasta Realty's LER team stands at the forefront of client
+                    engagement and business growth.
                   </p>
 
                   <details className="group">
@@ -784,19 +915,19 @@ export default function AboutPageContent({
                     </summary>
                     <div className="mt-4 space-y-4 animate-fadeIn">
                       <p>
-                        They guide clients through high-value decisions with
-                        clarity, professionalism, and a strong understanding of
-                        market movements.
+                        With strong communication, consistent follow-ups, and
+                        deep knowledge of Dubai real estate, they identify
+                        serious clients, understand their goals, and connect
+                        them with the right investment opportunities.
                       </p>
                       <p>
-                        Focused on strategy rather than pressure, our Elite
-                        Agents align the right opportunities with individual
-                        goals.
+                        They transform enquiries into relationships,
+                        relationships into trust, and trust into successful
+                        business.
                       </p>
                       <p className="font-semibold">
-                        They act as trusted partners, protecting client
-                        interests while delivering confident, informed real
-                        estate guidance at every stage.
+                        Creating connections. Building trust. Driving Raasta
+                        forward.
                       </p>
                     </div>
                   </details>

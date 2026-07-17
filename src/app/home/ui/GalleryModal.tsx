@@ -30,7 +30,6 @@ interface GalleryModalProps {
 
 const categories = [
   { label: "All", value: "all" },
-  { label: "Office", value: "office" },
   { label: "Team Events", value: "team_events" },
   { label: "Training", value: "training" },
   { label: "Celebrations", value: "celebrations" },
@@ -44,10 +43,12 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const nonOfficeMedia = media.filter((item) => item.category !== "office");
+
   const filteredMedia =
     selectedCategory === "all"
-      ? media
-      : media.filter((item) => item.category === selectedCategory);
+      ? nonOfficeMedia
+      : nonOfficeMedia.filter((item) => item.category === selectedCategory);
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);

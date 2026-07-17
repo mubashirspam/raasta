@@ -353,6 +353,10 @@ export async function getTeamMembersBySection() {
     "sales": *[_type == "teamMember" && section == "sales"] | order(order asc) {
       _id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, featured, order,
       image { asset -> { url } }
+    },
+    "business_development_managers": *[_type == "teamMember" && section == "business_development_managers"] | order(order asc) {
+      _id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, featured, order,
+      image { asset -> { url } }
     }
   }`;
 
@@ -367,6 +371,7 @@ export async function getTeamMembersBySection() {
       media: [],
       elite_agents: [],
       sales: [],
+      business_development_managers: [],
     };
   }
 }

@@ -44,6 +44,7 @@ export const teamMember = defineType({
           { title: "Media Team", value: "media" },
           { title: "Elite Agents", value: "elite_agents" },
           { title: "Sales Team", value: "sales" },
+          { title: "Business Development Managers", value: "business_development_managers" },
         ],
       },
       validation: (Rule) => Rule.required(),
@@ -122,6 +123,7 @@ export const teamMember = defineType({
         media: "Media Team",
         elite_agents: "Elite Agents",
         sales: "Sales Team",
+        business_development_managers: "Business Development Managers",
       };
       return {
         title,
