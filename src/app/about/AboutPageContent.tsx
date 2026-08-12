@@ -695,11 +695,19 @@ export default function AboutPageContent({
                             role in shaping the culture we work in every day.
                           </p>
                           <p>
-                            This responsibility is led by{" "}
+                            At the heart of this responsibility is{" "}
                             <strong className="text-blue-600">
-                              Shaheen Fadil (Administrator)
+                              Shaheen Fadil (Head of Administration)
                             </strong>,{" "}
-                            who is the quiet strength behind the scenes.
+                            whose leadership brings structure, direction, and
+                            consistency to the organization. Working alongside
+                            him,{" "}
+                            <strong className="text-blue-600">
+                              Asma Boulekfouf (HR Manager)
+                            </strong>{" "}
+                            strengthens the people and culture function.
+                            Together, they ensure that both employees and
+                            systems move forward smoothly.
                           </p>
                         </div>
                       </details>
@@ -720,14 +728,18 @@ export default function AboutPageContent({
                         their best.
                       </p>
                       <p>
-                        This responsibility is led by{" "}
+                        At the heart of this responsibility is{" "}
                         <strong className="text-blue-600">
-                          Shaheen Fadil (Administrator)
+                          Shaheen Fadil (Head of Administration)
                         </strong>,{" "}
-                        who is the quiet strength behind the scenes. Through
-                        her dedication, she listens, supports, organizes, and
-                        guides, ensuring that both people and systems move
-                        forward together.
+                        whose leadership brings structure, direction, and
+                        consistency to the organization. Working alongside him,{" "}
+                        <strong className="text-blue-600">
+                          Asma Boulekfouf (HR Manager)
+                        </strong>{" "}
+                        strengthens the people and culture function. Together,
+                        they ensure that both employees and systems move
+                        forward smoothly.
                       </p>
                     </div>
                   </div>
