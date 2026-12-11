@@ -1,0 +1,32 @@
+# Raasta Realty
+
+> Raasta Realty (Raasta Realty Real Estate Brokers L.L.C) is a RERA-licensed real estate brokerage and consultancy in Dubai, UAE (RERA ORN 49429). It helps end-users, investors and overseas buyers (especially NRIs from India) buy off-plan and ready apartments, villas and townhouses in Dubai and Sharjah. 6% of the company's commission is donated to charity.
+
+## Key facts
+
+- Legal name: Raasta Realty Real Estate Brokers L.L.C
+- Licence: RERA Office Registration Number (ORN) 49429, Dubai Land Department
+- Office: Office 103, 1st Floor, Rasis Business Center, Al Barsha 1, Dubai, UAE
+- Phone / WhatsApp: +971 52 936 8338
+- Landline: +971 4 576 0345
+- Email: connect@raastarealty.com
+- Languages spoken: English, Arabic, Hindi, Urdu, Malayalam
+- Services: off-plan property sales, ready property sales and resale, investment advisory, UAE Golden Visa property guidance, NRI investor support, property management referrals
+- Developers worked with: Emaar, DAMAC, Sobha and other Dubai developers
+- Areas covered: Business Bay, Downtown Dubai, Dubai Marina, Palm Jumeirah, JVC, Dubai Hills Estate, DAMAC Hills, Dubai Land, Dubai South, Dubai Creek Harbour, Sharjah
+
+## Main pages
+
+- [Home](https://www.raastarealty.com/): overview of services and featured projects
+- [Properties](https://www.raastarealty.com/properties): current off-plan and ready listings with prices and payment plans
+- [About](https://www.raastarealty.com/about): company story, mission, leadership and the 6% charity commitment
+- [Team](https://www.raastarealty.com/team): founders, management and RERA-licensed property consultants, with individual profiles
+- [RERA compliance](https://www.raastarealty.com/rera): licence details and buyer protections
+- [Contact](https://www.raastarealty.com/contact): phone, WhatsApp, email and office location
+- [Careers](https://www.raastarealty.com/career): open roles for property consultants
+
+## Optional
+
+- [Sitemap](https://www.raastarealty.com/sitemap.xml)
+- [Privacy policy](https://www.raastarealty.com/privacy)
+- [Terms of service](https://www.raastarealty.com/terms)

@@ -25,7 +25,10 @@ export const Marquee: React.FC<MarqueeProps> = ({ developers }) => {
   const logos =
     developers && developers.length > 0
       ? developers.map((dev) => ({
-          name: dev.name,
+          // Some CMS entries have numeric names ("14"); never use those as alt text
+          name: /[a-z]/i.test(dev.name || "")
+            ? `${dev.name} logo`
+            : "Dubai property developer logo",
           src: dev.logo.asset.url,
         }))
       : fallbackLogos;
@@ -61,13 +64,16 @@ export const Marquee: React.FC<MarqueeProps> = ({ developers }) => {
                   width={0}
                   height={30}
                   className="h-10 w-auto object-contain grayscale brightness-0"
-                  sizes="100vw"
+                  sizes="200px"
                 />
               </div>
             ))}
           </div>
-          {/* Duplicate for seamless loop */}
-          <div className="flex gap-12 py-2 md:py-0 items-center px-4 md:px-8">
+          {/* Duplicate for seamless loop (hidden from screen readers / SEO) */}
+          <div
+            aria-hidden="true"
+            className="flex gap-12 py-2 md:py-0 items-center px-4 md:px-8"
+          >
             {logos.map((company, idx) => (
               <div
                 key={`dup-${idx}`}
@@ -75,11 +81,11 @@ export const Marquee: React.FC<MarqueeProps> = ({ developers }) => {
               >
                 <Image
                   src={company.src}
-                  alt={company.name}
+                  alt=""
                   width={0}
                   height={30}
                   className="h-10 w-auto object-contain grayscale brightness-0"
-                  sizes="100vw"
+                  sizes="200px"
                 />
               </div>
             ))}

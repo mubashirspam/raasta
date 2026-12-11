@@ -103,7 +103,11 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ videos }) => {
           media.mediaType === "video"
             ? media.video!.asset.url
             : media.image!.asset.url,
-        caption: media.title,
+        // Hide placeholder captions like "123" / "fffff" left in the CMS
+        caption:
+          media.title && media.title.trim().length >= 8 && /\s/.test(media.title.trim())
+            ? media.title
+            : "Raasta Realty Dubai",
         likes: media.likes,
       }));
 

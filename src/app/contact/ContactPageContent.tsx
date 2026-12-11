@@ -295,6 +295,7 @@ export default function ContactPageContent() {
                   height="100%"
                   style={{ border: 0 }}
                   allowFullScreen
+                  title="Raasta Realty office location on Google Maps"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />

@@ -53,7 +53,30 @@ export const teamMember = defineType({
       name: "bio",
       title: "Bio",
       type: "text",
-      rows: 4,
+      rows: 6,
+      description:
+        "80–200 words in the first person or third person: experience, areas, languages, notable deals. A profile page at /team/<slug> is published ONLY when this is filled in (good for SEO and AI search).",
+    }),
+    defineField({
+      name: "reraBrn",
+      title: "RERA BRN (Broker Registration Number)",
+      type: "string",
+      description:
+        "Shown on the profile for trust and verification. Agents only.",
+    }),
+    defineField({
+      name: "yearsExperience",
+      title: "Years of Experience in Real Estate",
+      type: "number",
+      validation: (Rule) => Rule.min(0).max(60),
+    }),
+    defineField({
+      name: "areasServed",
+      title: "Areas / Communities Covered",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+      description: "e.g. Business Bay, JVC, Dubai Hills",
     }),
     defineField({
       name: "phone",
@@ -89,12 +112,14 @@ export const teamMember = defineType({
       title: "Languages",
       type: "array",
       of: [{ type: "string" }],
+      options: { layout: "tags" },
     }),
     defineField({
       name: "specializations",
       title: "Specializations",
       type: "array",
       of: [{ type: "string" }],
+      options: { layout: "tags" },
     }),
     defineField({
       name: "order",

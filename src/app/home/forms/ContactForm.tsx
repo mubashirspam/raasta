@@ -8,7 +8,8 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-import { trackEvent } from "@/app/utils/analytics";
+import { trackEvent, setLeadUserData } from "@/app/utils/analytics";
+import { getAttribution } from "@/app/utils/attribution";
 
 const COUNTRY_CODES = [
   { code: "+971", flag: "🇦🇪", country: "UAE" },
@@ -82,6 +83,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         body: JSON.stringify({
           ...formData,
           source,
+          attribution: getAttribution(),
         }),
       });
 
@@ -92,7 +94,15 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       }
 
       setSubmitStatus("success");
-      trackEvent("submit_contact_form", { purpose: formData.purpose });
+      setLeadUserData({
+        email: formData.email,
+        phone: `${formData.countryCode}${formData.phone}`,
+      });
+      trackEvent("submit_contact_form", {
+        purpose: formData.purpose,
+        budget: formData.budgetRange,
+        form: source,
+      });
 
       // Reset form after successful submission
       setTimeout(() => {

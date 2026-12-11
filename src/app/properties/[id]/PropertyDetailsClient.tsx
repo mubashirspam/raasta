@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { trackEvent } from "@/app/utils/analytics";
 import {
   MapPin,
   Bed,
@@ -50,15 +51,30 @@ interface SanityProperty {
 
 interface PropertyDetailsClientProps {
   property: SanityProperty | null;
+  /** Server-rendered extra content (e.g. FAQ) shown before the CTA */
+  children?: React.ReactNode;
 }
 
 export default function PropertyDetailsClient({
   property,
+  children,
 }: PropertyDetailsClientProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
+
+  // ViewContent for Meta / TikTok retargeting audiences + GA4
+  useEffect(() => {
+    if (!property) return;
+    trackEvent("view_property", {
+      content_name: property.title,
+      content_category: property.propertyType,
+      location: property.location,
+      value: property.price,
+      currency: "AED",
+    });
+  }, [property]);
 
   if (!property) {
     return (
@@ -223,7 +239,7 @@ export default function PropertyDetailsClient({
               >
                 <img
                   src={img}
-                  alt={`Thumbnail ${idx + 1}`}
+                  alt={`${property.title}, photo ${idx + 1}`}
                   className="w-full h-full object-cover"
                 />
               </button>
@@ -375,6 +391,8 @@ export default function PropertyDetailsClient({
         </div>
       </main>
 
+      {children}
+
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-[#2EA8FF] via-cyan-500 to-teal-400">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -468,7 +486,7 @@ export default function PropertyDetailsClient({
                   >
                     <img
                       src={img}
-                      alt={`Thumbnail ${idx + 1}`}
+                      alt={`${property.title}, photo ${idx + 1}`}
                       className="w-full h-full object-cover"
                     />
                   </button>

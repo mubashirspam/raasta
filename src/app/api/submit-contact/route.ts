@@ -14,6 +14,7 @@ export async function POST(request: NextRequest) {
       purpose,
       budgetRange,
       source,
+      attribution,
     } = body;
 
     if (!fullName || !email || !phone || !purpose || !source) {
@@ -41,7 +42,7 @@ export async function POST(request: NextRequest) {
         budgetRange: budgetRange || "",
         source,
       },
-      { ipAddress, userAgent },
+      { ipAddress, userAgent, attribution },
     );
 
     if (!result.success) {

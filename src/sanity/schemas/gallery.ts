@@ -9,7 +9,12 @@ export const galleryItem = defineType({
       name: "title",
       title: "Title/Caption",
       type: "string",
-      validation: (Rule) => Rule.required(),
+      description:
+        "Shown on the site and used as image alt text for SEO. Describe the photo, e.g. 'Client handover at Damac Islands'.",
+      validation: (Rule) =>
+        Rule.required()
+          .min(8)
+          .error("Write a real caption (at least 8 characters) — it is used for SEO alt text."),
     }),
     defineField({
       name: "mediaType",

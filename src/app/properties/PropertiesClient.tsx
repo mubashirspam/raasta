@@ -45,6 +45,8 @@ interface SanityProperty {
 
 interface PropertiesClientProps {
   sanityProperties?: SanityProperty[];
+  /** Server-rendered content (crawlable project index) shown after listings */
+  children?: React.ReactNode;
 }
 
 const transformSanityProperty = (
@@ -74,6 +76,7 @@ const transformSanityProperty = (
 
 export default function PropertiesClient({
   sanityProperties,
+  children,
 }: PropertiesClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [areaFilter, setAreaFilter] = useState("All");
@@ -524,6 +527,8 @@ export default function PropertiesClient({
           )}
         </div>
       </main>
+
+      {children}
 
       {/* CTA Section */}
       <section className="relative z-10 py-10 md:py-20 bg-linear-to-r from-amber-500 via-orange-500 to-rose-500">

@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
+import { PROFILE_PAGE_OVERRIDES } from "@/app/team/team";
 
 // This API route is called by Sanity webhooks to trigger instant revalidation
 // Only revalidates when you actually publish/update content in Sanity
@@ -44,6 +45,12 @@ export async function POST(request: NextRequest) {
 
       case "teamMember":
         pathsToRevalidate.add("/about");
+        pathsToRevalidate.add("/team");
+        if (body.slug?.current)
+          pathsToRevalidate.add(
+            PROFILE_PAGE_OVERRIDES[body.slug.current] || `/team/${body.slug.current}`,
+          );
+        pathsToRevalidate.add("/sitemap.xml");
         break;
 
       case "developer":

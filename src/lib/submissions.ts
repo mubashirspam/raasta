@@ -20,6 +20,51 @@ interface ConsultationFormData {
 interface SubmissionMetadata {
   ipAddress?: string;
   userAgent?: string;
+  attribution?: unknown;
+}
+
+const TOUCH_FIELDS = [
+  "channel",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "gclid",
+  "gbraid",
+  "wbraid",
+  "fbclid",
+  "ttclid",
+  "msclkid",
+  "referrer",
+  "landingPage",
+  "timestamp",
+] as const;
+
+// Whitelist + length-limit client-supplied attribution before storing it.
+function cleanTouch(t: unknown) {
+  if (!t || typeof t !== "object") return undefined;
+  const out: Record<string, string> = {};
+  for (const f of TOUCH_FIELDS) {
+    const v = (t as Record<string, unknown>)[f];
+    if (typeof v === "string" && v) out[f] = v.slice(0, 300);
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+export function cleanAttribution(a: unknown) {
+  if (!a || typeof a !== "object") return undefined;
+  const obj = a as Record<string, unknown>;
+  const firstTouch = cleanTouch(obj.firstTouch);
+  const lastTouch = cleanTouch(obj.lastTouch);
+  const pageUrl =
+    typeof obj.pageUrl === "string" ? obj.pageUrl.slice(0, 500) : undefined;
+  if (!firstTouch && !lastTouch && !pageUrl) return undefined;
+  return {
+    ...(firstTouch && { firstTouch }),
+    ...(lastTouch && { lastTouch }),
+    ...(pageUrl && { pageUrl }),
+  };
 }
 
 export async function createContactSubmission(
@@ -40,6 +85,9 @@ export async function createContactSubmission(
       submittedAt: new Date().toISOString(),
       ...(metadata?.ipAddress && { ipAddress: metadata.ipAddress }),
       ...(metadata?.userAgent && { userAgent: metadata.userAgent }),
+      ...(cleanAttribution(metadata?.attribution) && {
+        attribution: cleanAttribution(metadata?.attribution),
+      }),
     };
 
     const result = await writeClient.create(submission);

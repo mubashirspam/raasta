@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
-import { getProperties } from "@/sanity/lib";
+import { getProperties, getTeamProfileSlugs } from "@/sanity/lib";
+import { PROFILE_PAGE_OVERRIDES } from "./team/team";
 
 const SITE_URL = "https://www.raastarealty.com";
 
@@ -23,6 +24,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/team`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/najeeb-nazar`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${SITE_URL}/career`,
@@ -74,5 +87,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Error fetching properties for sitemap:", error);
   }
 
-  return [...staticPages, ...propertyPages];
+  // Team profile pages (only members with a bio get a page)
+  let teamPages: MetadataRoute.Sitemap = [];
+  try {
+    const slugs = await getTeamProfileSlugs();
+    teamPages = slugs.filter((t) => !PROFILE_PAGE_OVERRIDES[t.slug]).map((t) => ({
+      url: `${SITE_URL}/team/${t.slug}`,
+      lastModified: t._updatedAt ? new Date(t._updatedAt) : new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }));
+  } catch (error) {
+    console.error("Error fetching team profiles for sitemap:", error);
+  }
+
+  return [...staticPages, ...propertyPages, ...teamPages];
 }

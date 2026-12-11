@@ -8,16 +8,22 @@ import {
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Raasta Realty | Top Dubai Real Estate Consultancy",
+  title: {
+    absolute: "Raasta Realty | Dubai Real Estate & Off-Plan Consultancy",
+  },
   description:
-    "Find your dream property in Dubai with Raasta Realty. Explore premium apartments, villas & off-plan investments across Business Bay, Downtown, Marina & more. RERA-certified experts with 6% charity commitment.",
+    "RERA-licensed Dubai real estate consultancy (ORN 49429). Buy off-plan & ready homes, villas and Golden Visa property with expert advice. 6% goes to charity.",
   alternates: {
     canonical: "https://www.raastarealty.com",
+    languages: {
+      "en-AE": "https://www.raastarealty.com",
+      "x-default": "https://www.raastarealty.com",
+    },
   },
   openGraph: {
-    title: "Raasta Realty | Top Dubai Real Estate Consultancy",
+    title: "Raasta Realty | Dubai Real Estate & Off-Plan Consultancy",
     description:
-      "Find your dream property in Dubai with Raasta Realty. Premium apartments, villas & off-plan investments with RERA-certified experts.",
+      "RERA-licensed Dubai real estate consultancy. Off-plan & ready homes, villas and Golden Visa property, with 6% of our commission going to charity.",
     url: "https://www.raastarealty.com",
   },
 };

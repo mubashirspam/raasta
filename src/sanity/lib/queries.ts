@@ -332,31 +332,62 @@ export async function getTeamMembers(section?: string) {
   }
 }
 
+const TEAM_FIELDS = `_id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, reraBrn, yearsExperience, areasServed, featured, order,
+      image { asset -> { url } }`;
+
+export async function getTeamMemberBySlug(slug: string) {
+  const query = `*[_type == "teamMember" && slug.current == $slug][0] { ${TEAM_FIELDS} }`;
+  try {
+    return await client.fetch(query, { slug });
+  } catch (error) {
+    console.error("Error fetching team member from Sanity:", error);
+    return null;
+  }
+}
+
+/** Lightweight list used to resolve short / misspelled profile URLs. */
+export async function getTeamMemberSlugIndex(): Promise<{ name: string; slug: string }[]> {
+  const query = `*[_type == "teamMember" && defined(slug.current)]{ name, "slug": slug.current }`;
+  try {
+    return await client.fetch(query);
+  } catch (error) {
+    console.error("Error fetching team slug index from Sanity:", error);
+    return [];
+  }
+}
+
+/** Members with a bio get a public profile page (thin pages are skipped). */
+export async function getTeamProfileSlugs(): Promise<
+  { slug: string; _updatedAt: string }[]
+> {
+  const query = `*[_type == "teamMember" && defined(slug.current) && length(bio) > 0]{ "slug": slug.current, _updatedAt }`;
+  try {
+    return await client.fetch(query);
+  } catch (error) {
+    console.error("Error fetching team slugs from Sanity:", error);
+    return [];
+  }
+}
+
 export async function getTeamMembersBySection() {
   const query = `{
     "founders": *[_type == "teamMember" && section == "founders"] | order(order asc) {
-      _id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, featured, order,
-      image { asset -> { url } }
+      ${TEAM_FIELDS}
     },
     "management": *[_type == "teamMember" && section == "management"] | order(order asc) {
-      _id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, featured, order,
-      image { asset -> { url } }
+      ${TEAM_FIELDS}
     },
     "media": *[_type == "teamMember" && section == "media"] | order(order asc) {
-      _id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, featured, order,
-      image { asset -> { url } }
+      ${TEAM_FIELDS}
     },
     "elite_agents": *[_type == "teamMember" && section == "elite_agents"] | order(order asc) {
-      _id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, featured, order,
-      image { asset -> { url } }
+      ${TEAM_FIELDS}
     },
     "sales": *[_type == "teamMember" && section == "sales"] | order(order asc) {
-      _id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, featured, order,
-      image { asset -> { url } }
+      ${TEAM_FIELDS}
     },
     "business_development_managers": *[_type == "teamMember" && section == "business_development_managers"] | order(order asc) {
-      _id, name, slug, role, section, bio, phone, email, whatsapp, linkedinUrl, socialLink, languages, specializations, featured, order,
-      image { asset -> { url } }
+      ${TEAM_FIELDS}
     }
   }`;
 

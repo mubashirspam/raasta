@@ -145,18 +145,19 @@ export const Footer: React.FC = () => {
             <h4 className="font-bold text-slate-900 mb-6 text-lg">Company</h4>
             <ul className="space-y-4 text-sm font-medium text-slate-500">
               {[
-                "About Us",
-                "Meet the Team",
-                "Careers",
-                "Market Reports",
-                "Contact",
+                { label: "About Us", href: "/about" },
+                { label: "Meet the Team", href: "/team" },
+                { label: "Properties", href: "/properties" },
+                { label: "RERA Compliance", href: "/rera" },
+                { label: "Careers", href: "/career" },
+                { label: "Contact", href: "/contact" },
               ].map((item) => (
-                <li key={item}>
+                <li key={item.href}>
                   <a
-                    href="#"
+                    href={item.href}
                     className="hover:text-[#2EA8FF] transition-colors"
                   >
-                    {item}
+                    {item.label}
                   </a>
                 </li>
               ))}
@@ -172,9 +173,9 @@ export const Footer: React.FC = () => {
                   Office
                 </p>
                 <p className="text-sm text-slate-500 leading-relaxed">
-                  103, 1st Floor, Rasis Business Center
+                  Office 103, 1st Floor, Rasis Business Center
                   <br />
-                  Al Barsha 1 ,Dubai, UAE
+                  Al Barsha 1, Dubai, UAE
                 </p>
               </div>
               <a
@@ -192,7 +193,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-slate-200/60 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-400">
-          <p>&copy; 2026 RaastaRealty Dubai. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Raasta Realty Real Estate Brokers L.L.C · RERA ORN 49429. All rights reserved.</p>
           <div className="flex gap-8">
             <a
               href="/privacy"

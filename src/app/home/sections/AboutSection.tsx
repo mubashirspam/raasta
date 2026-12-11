@@ -79,7 +79,7 @@ export const AboutSection: React.FC = () => {
             </div>
             <div className="absolute left-1/2 -translate-x-1/2 top-4 w-px h-8 bg-gradient-to-b from-emerald-500 to-transparent" />
 
-            <h1 className="text-3xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight mb-4 leading-[1.1]">
+            <h2 className="text-3xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight mb-4 leading-[1.1]">
               About
               <br />
               <span className="relative inline-block">
@@ -112,7 +112,7 @@ export const AboutSection: React.FC = () => {
                   </defs>
                 </svg>
               </span>
-            </h1>
+            </h2>
 
             <p className="max-w-2xl mx-auto text-md md:text-xl text-slate-600 leading-relaxed mt-6">
               More than a real estate company a purpose driven platform built to

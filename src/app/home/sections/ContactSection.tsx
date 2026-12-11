@@ -279,6 +279,7 @@ export const ContactSection: React.FC = () => {
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
+                title="Raasta Realty office location on Google Maps"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

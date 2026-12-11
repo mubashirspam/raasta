@@ -45,13 +45,19 @@ export const HeroSection: React.FC = () => {
 
       <img
         className="absolute bottom-0 left-0 opacity-[0.07] w-1/2 object-cover pointer-events-none"
-        src="hero/dubai1.png"
+        src="/hero/dubai1.jpg"
         alt=""
+        aria-hidden="true"
+        decoding="async"
+        fetchPriority="low"
       />
       <img
         className="absolute bottom-0 right-0 opacity-[0.07] w-1/2 object-cover pointer-events-none"
-        src="hero/c6.jpg"
+        src="/hero/c6.jpg"
         alt=""
+        aria-hidden="true"
+        decoding="async"
+        fetchPriority="low"
       />
 
       <div className="relative z-10 min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 md:px-8 lg:px-0 py-5 sm:py-5 ">
