@@ -43,13 +43,8 @@ module.exports = {
   },
   async redirects() {
     return [
-      // Canonical host: force www (matches canonicals + sitemap)
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "raastarealty.com" }],
-        destination: "https://www.raastarealty.com/:path*",
-        permanent: true,
-      },
+      // NOTE: www vs non-www is handled by Vercel's domain settings, not here.
+      // A host redirect here conflicts with Vercel's domain redirect (loop).
       // Legacy WordPress URLs -> new routes (reclaim old links / indexed pages)
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/about-us/:path*", destination: "/about", permanent: true },
