@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import {
+  getFeaturedProperties,
   getTeamMemberBySlug,
   getTeamMemberSlugIndex,
   getTeamProfileSlugs,
@@ -23,6 +24,7 @@ import {
   personJsonLd,
   whatsappLink,
 } from "../team";
+import { MemberPortfolio, PortfolioProperty, shortName, socialsFromCms } from "../MemberPortfolio";
 
 export const revalidate = 300;
 
@@ -116,6 +118,21 @@ export default async function TeamProfilePage({
 
   const name = m.name.trim();
   const firstName = name.split(" ").find((w) => w.length > 2 && !/^muh?ammed$/i.test(w)) || name.split(" ")[0];
+
+  // Founding-team members get the personal portfolio layout (same as /najeeb-nazar)
+  if (FOUNDERS_SECTION_SLUGS.includes(slug)) {
+    const featured = await getFeaturedProperties();
+    return (
+      <MemberPortfolio
+        member={m}
+        displayName={shortName(name)}
+        firstName={firstName}
+        path={`/team/${slug}`}
+        socials={socialsFromCms(m)}
+        properties={(featured || []) as PortfolioProperty[]}
+      />
+    );
+  }
   const role = m.role || "Property Consultant";
   const sectionTitle = FOUNDERS_SECTION_SLUGS.includes(slug)
     ? "Founders"
@@ -167,17 +184,6 @@ export default async function TeamProfilePage({
         <div className="absolute -right-40 top-40 h-[460px] w-[460px] rounded-full bg-cyan-300/30 blur-[120px]" />
 
         <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-32 md:pt-36">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-10 text-sm">
-            <ol className="flex flex-wrap items-center gap-2 text-slate-500">
-              <li><Link href="/" className="hover:text-emerald-600">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link href="/team" className="hover:text-emerald-600">Team</Link></li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-semibold text-slate-800">{name}</li>
-            </ol>
-          </nav>
-
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             {/* Portrait */}
             <div className="mx-auto w-full max-w-md lg:sticky lg:top-28">
