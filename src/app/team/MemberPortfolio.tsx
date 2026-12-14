@@ -1,6 +1,7 @@
 // Personal portfolio layout for founding-team members: photo first, short
 // intro, a few projects, enquiry form, then the Raasta footer. Server component.
 
+import type React from "react";
 import Link from "next/link";
 import { SITE, SITE_URL } from "@/lib/site";
 import { TrackedLink } from "../components/TrackedLink";
@@ -9,15 +10,6 @@ import { Footer } from "../home/layout/Footer";
 import { TeamMember, imageOf, personJsonLd, whatsappLink } from "./team";
 
 export type SocialProfile = { name: "Instagram" | "LinkedIn" | "Facebook" | "Website"; url: string; handle?: string };
-
-export type PortfolioProperty = {
-  _id: string;
-  title: string;
-  slug?: { current?: string };
-  price?: number;
-  location?: string;
-  mainImage?: { asset?: { url?: string } };
-};
 
 const HELPS_WITH = ["Off-plan investments", "Ready homes", "Golden Visa property", "NRI & overseas buyers"];
 
@@ -91,20 +83,21 @@ export function MemberPortfolio({
   firstName,
   path,
   socials,
-  properties,
   photo,
   shareImage,
+  children,
 }: {
   member: TeamMember;
   displayName: string;
   firstName: string;
   path: string;
   socials: SocialProfile[];
-  properties: PortfolioProperty[];
   /** Local transparent cut-out (e.g. /team/x.webp) to use instead of the CMS photo. */
   photo?: string;
   /** Image for link previews and schema (defaults to the photo). */
   shareImage?: string;
+  /** Extra sections shown between the intro and the enquiry form. */
+  children?: React.ReactNode;
 }) {
   const role = m.role || "Team Leader";
   const img = photo || imageOf(m, 1200);
@@ -122,7 +115,6 @@ export function MemberPortfolio({
     ...(m.reraBrn ? [{ label: "RERA BRN", value: m.reraBrn }] : []),
     ...(m.yearsExperience ? [{ label: "Experience", value: `${m.yearsExperience}+ years` }] : []),
   ];
-  const cards = properties.filter((p) => p.slug?.current && p.mainImage?.asset?.url).slice(0, 3);
   // Big background word: shrink for longer first names so it always fits.
   const bgWord = firstName.toUpperCase();
   const bgSize = `${Math.min(21, 125 / Math.max(bgWord.length, 1)).toFixed(1)}vw`;
@@ -201,11 +193,11 @@ export function MemberPortfolio({
 
         {/* Intro */}
         <section className="relative z-20 -mt-6 px-5 pb-16 md:px-8">
-          <div className="mx-auto max-w-2xl text-center">
+          <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-600">
               {role} · {SITE.name}
             </p>
-            <h1 className="mt-3 text-5xl font-black tracking-tight text-slate-900 md:text-6xl">{displayName}</h1>
+            <h1 className="mt-3 text-5xl font-black tracking-tight text-slate-900 md:whitespace-nowrap md:text-6xl">{displayName}</h1>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-slate-600">{bio}</p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -274,45 +266,7 @@ export function MemberPortfolio({
           </div>
         </section>
 
-        {/* Projects */}
-        {cards.length > 0 && (
-          <section className="bg-slate-50 px-5 py-16 md:px-8">
-            <div className="mx-auto max-w-6xl">
-              <div className="mb-8 flex items-end justify-between gap-4">
-                <h2 className="text-2xl font-black tracking-tight text-slate-900 md:text-3xl">Ask me about</h2>
-                <Link href="/properties" className="text-sm font-bold text-emerald-700 hover:underline">
-                  All properties →
-                </Link>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-3">
-                {cards.map((p) => (
-                  <Link
-                    key={p._id}
-                    href={`/properties/${p.slug!.current}`}
-                    className="group overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 transition hover:ring-emerald-400"
-                  >
-                    <div className="aspect-[16/10] overflow-hidden bg-slate-100">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`${p.mainImage!.asset!.url}?w=700&auto=format`}
-                        alt={`${p.title}, ${p.location || "Dubai"}`}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-4">
-                      <h3 className="font-extrabold text-slate-900">{p.title}</h3>
-                      <p className="mt-0.5 text-sm text-slate-500">
-                        {p.location}
-                        {p.price ? ` · From AED ${p.price.toLocaleString("en-US")}` : ""}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
+        {children}
 
         {/* Contact */}
         <section id="enquire" className="scroll-mt-8 px-5 py-16 md:px-8">

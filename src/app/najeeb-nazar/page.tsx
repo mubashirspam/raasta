@@ -1,16 +1,17 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getFeaturedProperties, getTeamMemberBySlug } from "@/sanity/lib";
+import { getTeamMemberBySlug } from "@/sanity/lib";
 import { SITE_URL } from "@/lib/site";
 import { TeamMember } from "../team/team";
-import { MemberPortfolio, PortfolioProperty, SocialProfile } from "../team/MemberPortfolio";
+import { MemberPortfolio, SocialProfile } from "../team/MemberPortfolio";
+import { RealEstatePrinciples } from "../home/sections/RealEstatePrinciples";
 
 // Standalone personal page for Najeeb Nazar (founding team).
 // Content comes from the Sanity "Team Member" entry (bio, photo, languages…).
 
 const CMS_SLUG = "muhammed-najeeb-nazar";
 const PATH = "/najeeb-nazar";
-const DISPLAY_NAME = "Najeeb Nazar";
+const DISPLAY_NAME = "Muhammed Najeeb Nazar";
 const FIRST_NAME = "Najeeb";
 const PHOTO = "/team/najeeb-nazar.webp"; // transparent cut-out
 const SHARE_IMAGE = "/team/najeeb-nazar-share.jpg"; // 1200x630 link preview
@@ -51,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function NajeebPage() {
-  const [m, featured] = await Promise.all([getNajeeb(), getFeaturedProperties()]);
+  const m = await getNajeeb();
   if (!m) notFound();
   return (
     <MemberPortfolio
@@ -60,9 +61,10 @@ export default async function NajeebPage() {
       firstName={FIRST_NAME}
       path={PATH}
       socials={PROFILES}
-      properties={(featured || []) as PortfolioProperty[]}
       photo={PHOTO}
       shareImage={SHARE_IMAGE}
-    />
+    >
+      <RealEstatePrinciples />
+    </MemberPortfolio>
   );
 }

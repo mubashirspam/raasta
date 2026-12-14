@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import {
-  getFeaturedProperties,
   getTeamMemberBySlug,
   getTeamMemberSlugIndex,
   getTeamProfileSlugs,
@@ -24,7 +23,7 @@ import {
   personJsonLd,
   whatsappLink,
 } from "../team";
-import { MemberPortfolio, PortfolioProperty, shortName, socialsFromCms } from "../MemberPortfolio";
+import { MemberPortfolio, shortName, socialsFromCms } from "../MemberPortfolio";
 
 export const revalidate = 300;
 
@@ -121,7 +120,6 @@ export default async function TeamProfilePage({
 
   // Founding-team members get the personal portfolio layout (same as /najeeb-nazar)
   if (FOUNDERS_SECTION_SLUGS.includes(slug)) {
-    const featured = await getFeaturedProperties();
     return (
       <MemberPortfolio
         member={m}
@@ -129,7 +127,6 @@ export default async function TeamProfilePage({
         firstName={firstName}
         path={`/team/${slug}`}
         socials={socialsFromCms(m)}
-        properties={(featured || []) as PortfolioProperty[]}
       />
     );
   }
