@@ -97,6 +97,8 @@ export const profileUrl = (m: TeamMember) => {
   return PROFILE_PAGE_OVERRIDES[slug] || `/team/${slug}`;
 };
 
+const absUrl = (u: string) => (u.startsWith("/") ? `${SITE_URL}${u}` : u);
+
 export const imageOf = (m: TeamMember, w = 600) =>
   m.image?.asset?.url ? `${m.image.asset.url}?w=${w}&fit=max&auto=format` : undefined;
 
@@ -120,7 +122,7 @@ export function personJsonLd(m: TeamMember) {
     name: m.name,
     ...(m.role ? { jobTitle: m.role } : {}),
     url,
-    ...(imageOf(m) ? { image: imageOf(m) } : {}),
+    ...(imageOf(m) ? { image: absUrl(imageOf(m)!) } : {}),
     worksFor: { "@id": `${SITE_URL}/#organization` },
     ...(m.bio ? { description: m.bio.slice(0, 500) } : {}),
     ...(m.languages?.length ? { knowsLanguage: m.languages } : {}),

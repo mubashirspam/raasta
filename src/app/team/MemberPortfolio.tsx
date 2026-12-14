@@ -109,9 +109,12 @@ export function MemberPortfolio({
   const role = m.role || "Team Leader";
   const img = photo || imageOf(m, 1200);
   const url = `${SITE_URL}${path}`;
+  const isFounder = /founder|ceo/i.test(role);
   const bio = m.bio
     ? m.bio.split(/\n\s*\n/)[0]
-    : `${displayName} is a ${role} and part of the founding team at ${SITE.name} in Al Barsha, Dubai, helping end-users, investors and overseas buyers find off-plan and ready property across Dubai and Sharjah.`;
+    : isFounder
+      ? `${displayName} is the ${role} of ${SITE.name}, based in Al Barsha, Dubai. ${firstName} leads the team that helps end-users, investors and overseas buyers find off-plan and ready property across Dubai and Sharjah.`
+      : `${displayName} is a ${role} and part of the founding team at ${SITE.name} in Al Barsha, Dubai, helping end-users, investors and overseas buyers find off-plan and ready property across Dubai and Sharjah.`;
   const tags = m.specializations?.length ? m.specializations : HELPS_WITH;
   const facts = [
     ...(m.languages?.length ? [{ label: "Languages", value: m.languages.join(", ") }] : []),
@@ -218,7 +221,7 @@ export function MemberPortfolio({
                 WhatsApp {firstName}
               </TrackedLink>
               <TrackedLink
-                href={`tel:${SITE.phone}`}
+                href={`tel:${(m.phone || SITE.phone).replace(/[^\d+]/g, "")}`}
                 event="click_call"
                 eventProps={{ location: "profile_hero", agent: displayName }}
                 className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 transition hover:border-emerald-500"

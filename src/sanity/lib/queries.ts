@@ -1,4 +1,5 @@
 import { client } from "./client";
+import { applyTeamOverride } from "@/lib/teamOverrides";
 
 export async function getAgents() {
   const query = `*[_type == "agent"] | order(featured desc, name asc) {
@@ -325,7 +326,7 @@ export async function getTeamMembers(section?: string) {
 
   try {
     const members = await client.fetch(query);
-    return members;
+    return (members || []).map(applyTeamOverride);
   } catch (error) {
     console.error("Error fetching team members from Sanity:", error);
     return [];
@@ -338,7 +339,8 @@ const TEAM_FIELDS = `_id, name, slug, role, section, bio, phone, email, whatsapp
 export async function getTeamMemberBySlug(slug: string) {
   const query = `*[_type == "teamMember" && slug.current == $slug][0] { ${TEAM_FIELDS} }`;
   try {
-    return await client.fetch(query, { slug });
+    const m = await client.fetch(query, { slug });
+    return m ? applyTeamOverride(m) : m;
   } catch (error) {
     console.error("Error fetching team member from Sanity:", error);
     return null;
@@ -393,6 +395,9 @@ export async function getTeamMembersBySection() {
 
   try {
     const members = await client.fetch(query);
+    for (const k of Object.keys(members || {})) {
+      if (Array.isArray(members[k])) members[k] = members[k].map(applyTeamOverride);
+    }
     return members;
   } catch (error) {
     console.error("Error fetching team members by section from Sanity:", error);

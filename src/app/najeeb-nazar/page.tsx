@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!m) return { title: DISPLAY_NAME, robots: { index: false } };
   const role = m.role || "Team Leader";
   const title = `${DISPLAY_NAME}, ${role} at Raasta Realty Dubai`;
-  const description = `${DISPLAY_NAME} is a ${role} in Raasta Realty's founding team. Off-plan, ready homes and Golden Visa property in Dubai. WhatsApp ${FIRST_NAME}.`;
+  const description = `${DISPLAY_NAME} is the ${role} of Raasta Realty, Dubai. Off-plan, ready homes and Golden Visa property. WhatsApp ${FIRST_NAME}.`;
   const img = `${SITE_URL}${SHARE_IMAGE}`;
   return {
     title: { absolute: title },
