@@ -6,6 +6,8 @@
 // first-touch = the very first visit (kept 90 days)
 // last-touch  = the most recent visit that carried campaign info
 
+import { trackEvent } from "./analytics";
+
 const KEY_FIRST = "rr_attr_first";
 const KEY_LAST = "rr_attr_last";
 const TTL_MS = 90 * 24 * 60 * 60 * 1000;
@@ -120,6 +122,14 @@ export function captureAttribution() {
 
   if (!read(KEY_FIRST)) write(KEY_FIRST, touch);
   if (hasCampaignInfo || !read(KEY_LAST)) write(KEY_LAST, touch);
+
+  // GEO: name AI-assistant visits so they show up as their own event in
+  // GA4 (mark "ai_referral" as a key event) and PostHog.
+  // Delayed so gtag / GTM (loaded afterInteractive) are ready to receive it.
+  if (touch.channel?.startsWith("ai/")) {
+    const props = { assistant: touch.channel.slice(3), landing_page: touch.landingPage };
+    window.setTimeout(() => trackEvent("ai_referral", props), 2500);
+  }
 }
 
 /** Attach to form submissions. */

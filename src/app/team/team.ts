@@ -47,7 +47,7 @@ export const TEAM_SECTIONS: { key: string; title: string; intro: string }[] = [
   {
     key: "sales",
     title: "Property Consultants",
-    intro: "RERA-licensed consultants helping buyers, investors and NRIs across Dubai.",
+    intro: "Consultants helping buyers, investors and NRIs across Dubai.",
   },
   {
     key: "media",

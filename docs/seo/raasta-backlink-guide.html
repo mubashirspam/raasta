@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Raasta Realty: Backlink Playbook</title>
+<style>
+:root { --ink:#0f172a; --body:#334155; --quiet:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#fff; --accent:#0d9488; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; background:var(--bg); color:var(--body); font-size:16.5px; line-height:1.7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width:980px; margin:0 auto; padding:0 28px; }
+h1,h2,h3 { color:var(--ink); line-height:1.25; letter-spacing:-0.01em; }
+h2 { font-size:30px; margin:0 0 14px; } h3 { font-size:18px; margin:0 0 10px; }
+p { margin:0 0 14px; } a { color:var(--accent); }
+.topbar { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+.topbar .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:10px; padding-bottom:10px; font-size:14px; }
+.topbar b { color:var(--ink); }
+.lang { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+.lang a, .lang span { padding:6px 14px; text-decoration:none; font-weight:700; font-size:13px; }
+.lang span { background:#0f172a; color:#fff; } .lang a { color:var(--ink); background:#fff; }
+.cover { background:linear-gradient(160deg,#ecfdf5 0%,#fff 45%,#ecfeff 100%); border-bottom:1px solid var(--line); }
+.cover .wrap { padding-top:56px; padding-bottom:52px; }
+.eyebrow { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#047857; background:#d1fae5; border:1px solid #a7f3d0; padding:5px 12px; border-radius:999px; }
+.cover h1 { font-size:50px; margin:18px 0 12px; font-weight:900; }
+.cover h1 span { background:linear-gradient(90deg,#10b981,#14b8a6,#06b6d4); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead { font-size:18.5px; color:var(--ink); }
+.meta { color:var(--quiet); font-size:14px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
+.kpi { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.kpi b { display:block; font-size:28px; color:var(--ink); font-weight:900; }
+.kpi span { font-size:13.5px; color:var(--quiet); line-height:1.5; display:block; }
+.gloss { margin-top:26px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 22px; }
+.gloss h3 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:#047857; }
+.gloss dl { display:grid; grid-template-columns:repeat(2,1fr); gap:10px 28px; margin:0; }
+.gloss dl > div:last-child:nth-child(odd) { grid-column:1 / -1; }
+.gloss dt { font-weight:800; color:var(--ink); } .gloss dd { margin:0 0 4px; color:var(--body); font-size:15px; }
+section { padding:52px 0; border-bottom:1px solid var(--line); }
+section:nth-of-type(even) { background:#fff; }
+.num { display:inline-block; font-size:12px; font-weight:800; color:var(--accent); letter-spacing:.12em; margin-bottom:6px; }
+.figure { background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px; margin:20px 0 8px; }
+.figure svg { width:100%; height:auto; display:block; }
+.caption { font-size:13px; color:var(--quiet); margin:0 0 18px; }
+.note { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:14px; padding:14px 18px; font-size:15px; margin:16px 0 0; }
+table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; font-size:15px; margin:16px 0; }
+th { text-align:left; background:#f1f5f9; color:var(--ink); font-weight:700; padding:12px 14px; font-size:13.5px; }
+td { padding:12px 14px; border-top:1px solid var(--line); vertical-align:top; }
+td:first-child { font-weight:600; color:var(--ink); }
+.nowrap1 td:first-child { white-space:nowrap; }
+.pill { display:inline-block; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+.p-raasta { background:#fef3c7; color:#92400e; } .p-us { background:#dbeafe; color:#1e40af; } .p-both { background:#ede9fe; color:#5b21b6; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 22px; }
+ul.check { list-style:none; padding:0; margin:0; }
+ul.check li { position:relative; padding:8px 0 8px 32px; border-bottom:1px dashed var(--line); }
+ul.check li:last-child { border-bottom:0; }
+ul.check li::before { content:""; position:absolute; left:0; top:12px; width:18px; height:18px; border:2px solid #94a3b8; border-radius:5px; }
+ul.dots { padding-left:22px; margin:0 0 14px; } ul.dots li { margin:4px 0; }
+ol.steps { padding-left:0; list-style:none; counter-reset:s; margin:0; }
+ol.steps li { counter-increment:s; position:relative; padding:12px 0 12px 52px; border-bottom:1px solid var(--line); }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:10px; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#10b981,#14b8a6); color:#fff; font-weight:800; display:grid; place-items:center; }
+footer { padding:32px 0 56px; color:var(--quiet); font-size:13px; }
+@media (max-width:760px) { .cover h1 { font-size:34px; } .kpis,.grid2,.gloss dl { grid-template-columns:1fr 1fr; } table { font-size:13.5px; display:block; overflow-x:auto; } }
+@media print { .topbar { display:none; } body { background:#fff; font-size:12.5px; } section { padding:26px 0; } .figure,table,.card,.gloss { break-inside:avoid; } h2 { break-after:avoid; } .cover { break-after:page; } }
+
+.kit { background:#0f172a; border-radius:16px; margin:16px 0; overflow:hidden; }
+.kit-h { background:#1e293b; color:#a7f3d0; font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:9px 16px; }
+.kit pre { margin:0; padding:14px 16px; color:#e2e8f0; font:13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space:pre-wrap; word-break:break-word; }
+.grid2 .kit { margin:0; }
+.grid2 { margin:16px 0; }
+.p-free { background:#d1fae5; color:#065f46; } .p-paid { background:#fee2e2; color:#991b1b; }
+.note.warn { background:#fef2f2; border-color:#fecaca; color:#7f1d1d; }
+.note.warn ul { margin:0; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><b>Raasta Realty</b><span class="meta">Backlink playbook · December 2026</span></div></div>
+<header class="cover"><div class="wrap">
+<span class="eyebrow">Raasta Realty · RERA ORN 49429</span>
+<h1>Backlink playbook<br><span>where, how, and what to send</span></h1>
+<p class="lead" style="max-width:760px">A step-by-step guide to getting other websites to link to raastarealty.com: which sites to target, the details to keep ready, how to approach each one, and email templates you can copy.</p>
+<div class="kpis"><div class="kpi"><b>3–5</b><span>new good backlinks to aim for each month</span></div><div class="kpi"><b>40+</b><span>sites and ideas in this guide</span></div><div class="kpi"><b>5</b><span>ready-to-send email templates</span></div><div class="kpi"><b>2–3 hrs</b><span>a week is enough to keep it going</span></div></div>
+</div></header>
+<main><section><div class="wrap"><span class="num">01</span><h2>How backlinks work, in 1 minute</h2><p>A <b>backlink</b> is a link to raastarealty.com from another website. Google reads each good link as a vote: “this business is real and trusted”. More good votes lead to higher rankings. AI apps like ChatGPT also trust businesses that are mentioned on many trusted sites.</p><table><tr><th>Type</th><th>Example</th><th>Value</th></tr><tr><td>Business profiles</td><td>Google Business Profile, Bing Places, LinkedIn</td><td>Low per link, but a must. Proves Raasta is a real business</td></tr><tr><td>Directories & portals</td><td>Bayut, Property Finder, Yellow Pages UAE</td><td>Medium. Same name, address, phone everywhere builds trust</td></tr><tr><td>Partner pages</td><td>Developer broker pages, charity supporter page</td><td>High. Relevant and hard for competitors to copy</td></tr><tr><td>News & media</td><td>Gulf News, Khaleej Times, Gulf Madhyamam</td><td>Highest. Also the best signal for AI apps</td></tr><tr><td>Community & forums</td><td>Reddit, Quora, Indian associations</td><td>Mostly brings visitors and AI mentions, less Google ranking</td></tr></table><div class="note"><b>Target:</b> 3–5 new good backlinks every month. 10 strong links beat 500 weak ones.</div></div></section><section><div class="wrap"><span class="num">02</span><h2>Step 1: get your details ready (do this first)</h2><p>Every site will ask for the same details. Copy them from here so they are <b>exactly the same everywhere</b>. Google checks that the name, address and phone match. Different spellings (for example “Raasta Real Estate” in one place, “Raasta Realty” in another) hurt trust.</p><div class="kit"><div class="kit-h">Business details: copy & paste</div><pre>Business name:   Raasta Realty
+Legal name:      Raasta Realty Real Estate Brokers L.L.C
+Website:         https://www.raastarealty.com
+Phone (main):    +971 52 936 8338   (mobile / WhatsApp)
+Landline:        +971 4 576 0345
+Email:           connect@raastarealty.com
+Address:         Office 103, 1st Floor, Rasis Business Center, Al Barsha 1, Dubai, UAE
+RERA ORN:        49429
+Trade licence:   ____________  (Raasta to fill)
+Founded:         2025
+Opening hours:   ____________  (Raasta to confirm)
+Languages:       English, Arabic, Hindi, Urdu, Malayalam
+Category:        Real estate agency / Real estate consultant
+Areas served:    Dubai (Business Bay, JVC, Dubai Hills, Dubai South, Dubailand,
+                 Downtown, Dubai Marina, Palm Jumeirah, Creek Harbour), Sharjah
+Instagram:       https://www.instagram.com/raasta_realty
+LinkedIn:        https://www.linkedin.com/company/raasta-realty/
+Facebook:        https://www.facebook.com/people/Raasta-Realty/61582162074282/
+YouTube:         https://www.youtube.com/@raastarealty
+TikTok:          https://www.tiktok.com/@raastarealty
+X:               https://x.com/raastarealty</pre></div><div class="grid2"><div class="kit"><div class="kit-h">Short description (about 30 words)</div><pre>Raasta Realty is a RERA-licensed Dubai real estate consultancy (ORN 49429) in Al Barsha. We help buyers, investors and NRIs buy off-plan and ready property, and give 6% of our commission to charity.</pre></div><div class="kit"><div class="kit-h">Long description (about 120 words)</div><pre>Raasta Realty is a RERA-licensed real estate consultancy in Dubai (ORN 49429), based in Al Barsha 1. We help local buyers, overseas investors and NRIs find the right off-plan or ready property, from first-time apartments under AED 1 million to Golden Visa homes.
+
+We work with leading developers including Emaar, DAMAC, Sobha and Danube, and cover Business Bay, JVC, Dubai Hills, Dubai South, Dubailand and more. Our team speaks English, Arabic, Hindi, Urdu and Malayalam.
+
+Raasta means "the way". We give clear advice, explain every fee up front, and give 6% of our commission to charity.
+
+Website: https://www.raastarealty.com</pre></div></div><div class="card" style="grid-column:1 / -1"><h3>Files to keep in one Google Drive folder</h3><ul class="check"><li>Logo: square PNG (at least 500×500) and wide PNG, both on transparent background</li><li>5–10 photos: office outside and inside, team, a client handover, a project visit</li><li>Founder photo and 2–3 line bio for each founder</li><li>Copy of the trade licence and RERA ORN certificate (some directories ask to verify)</li><li>Opening hours and the exact Google Maps pin of the office</li></ul></div></div></section><section><div class="wrap"><span class="num">03</span><h2>Step 2: business profiles (week 1, all free)</h2><p>Do these first. They are free, fast, and every other site and AI app checks them.</p><table><tr><th>Site</th><th>Where</th><th>What to do</th><th>Cost</th><th>Who</th></tr><tr><td>Google Business Profile</td><td>google.com/business</td><td>Claim / verify the Al Barsha office. Add website, hours, photos, services, areas. Post weekly</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Bing Places</td><td>bingplaces.com</td><td>Import from Google Business Profile in one click. Feeds ChatGPT and Copilot</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Apple Business Connect</td><td>businessconnect.apple.com</td><td>Shows Raasta on Apple Maps and Siri (iPhone users)</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>LinkedIn company page</td><td>linkedin.com</td><td>Fill every field, add website. Ask all agents to list Raasta as employer</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Facebook, Instagram, YouTube, TikTok, X</td><td>already created</td><td>Put www.raastarealty.com in each bio and in every video description</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Trustpilot</td><td>trustpilot.com</td><td>Free business page. Send review invites to happy clients</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Crunchbase</td><td>crunchbase.com</td><td>Free company profile with website and founders</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-us">Our team</span></td></tr></table></div></section><section><div class="wrap"><span class="num">04</span><h2>Step 3: property portals & UAE directories (weeks 2–4)</h2><p>Portals bring buyers directly. Directories add trust. Fill <b>every</b> field and use the details from Step 1.</p><table><tr><th>Site</th><th>Where</th><th>What to do</th><th>Cost</th><th>Who</th></tr><tr><td>Bayut</td><td>bayut.com</td><td>Agency profile with logo, description, RERA ORN, agents. Add website wherever allowed</td><td><span class="pill p-paid">Paid</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Property Finder</td><td>propertyfinder.ae</td><td>Same as Bayut. Verified agency badge helps trust</td><td><span class="pill p-paid">Paid</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Dubizzle Property</td><td>dubizzle.com</td><td>Agency profile; often bundled with Bayut</td><td><span class="pill p-paid">Paid</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Yellow Pages UAE</td><td>yellowpages-uae.com</td><td>Free basic listing under “Real Estate Agents”</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-us">Our team</span></td></tr><tr><td>Connect.ae</td><td>connect.ae</td><td>UAE business directory listing</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-us">Our team</span></td></tr><tr><td>Dubai Chamber</td><td>dubaichamber.com</td><td>Member directory (if Raasta becomes a member)</td><td><span class="pill p-paid">Membership</span></td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Foursquare</td><td>foursquare.com</td><td>Feeds location data to many apps and maps</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-us">Our team</span></td></tr><tr><td>Cybo / Brownbook / Hotfrog</td><td>cybo.com, brownbook.net</td><td>Free global directories with UAE sections</td><td><span class="pill p-free">Free</span></td><td><span class="pill p-us">Our team</span></td></tr></table><div class="note">Directory rules and prices change. Check each site before signing up. <b>Skip any directory that looks spammy</b> (full of ads, no real businesses, or “pay for 1,000 links”).</div></div></section><section><div class="wrap"><span class="num">05</span><h2>Step 4: developer partner pages (ongoing)</h2><p>These are the best-value links for a property agency, because they are relevant and competitors without a relationship can’t get them. Ask through the developer’s <b>broker relationship manager</b>, ideally after a sale or launch.</p><table><tr><th>Developer</th><th>What to ask for</th></tr><tr><td>Emaar</td><td>Listing as a registered broker on their site / broker portal; mention in launch event posts</td></tr><tr><td>DAMAC</td><td>Partner agency listing; tag in launch event photos and social posts</td></tr><tr><td>Sobha</td><td>Registered agency listing; co-marketing for Sobha Hartland launches</td></tr><tr><td>Danube</td><td>Partner agency listing; Danube often shares top-agent awards online</td></tr><tr><td>Others: Aldar, Nakheel, Binghatti, Ellington, Azizi</td><td>Same approach once Raasta sells their projects</td></tr></table><ul class="dots"><li><b>Awards:</b> developers give “top broker” awards. Winning one = news posts and links. Post it on LinkedIn and ask the developer to tag Raasta.</li><li><b>Give first:</b> share our developer guide page (e.g. www.raastarealty.com/developers/emaar) with their marketing team.</li></ul></div></section><section><div class="wrap"><span class="num">06</span><h2>Step 5: news & media (monthly)</h2><p>Media links are the strongest, and AI apps trust them most. Journalists want <b>new facts and quick expert quotes</b>, not adverts.</p><table><tr><th>Audience</th><th>Sites to target</th></tr><tr><td>UAE property & business</td><td>Gulf News, Khaleej Times, The National, Arabian Business, Gulf Business, Zawya</td></tr><tr><td>Indian / NRI buyers</td><td>Economic Times (NRI section), Moneycontrol, Times of India (NRI), Hindustan Times</td></tr><tr><td>Kerala / Malayali buyers</td><td>Gulf Madhyamam, Malayala Manorama (Gulf), Mathrubhumi (Gulf), Asianet News</td></tr></table><p><b>How to get covered:</b></p><ol class="steps"><li><b>Quarterly market report.</b> Use Dubai Land Department data plus Raasta’s own enquiry numbers (e.g. “most searched areas by Indian buyers”). Publish it on raastarealty.com, then send it to 10–15 journalists. They link to the source.</li><li><b>Expert quotes.</b> Sign up on journalist request sites like Qwoted or Featured.com and answer requests about Dubai property within a few hours.</li><li><b>Find journalists:</b> search Google News for “Dubai property” and note who writes those stories. Follow them on LinkedIn/X before emailing.</li><li><b>Malayalam & Indian media:</b> pitch NRI stories (“how Keralites can buy in Dubai”, Golden Visa for Indians). Raasta speaks Malayalam, which is a strong angle.</li><li><b>Press releases</b> (Zawya, ME Newswire, Business Wire) cost money and their links are usually weak. Use only for real news (new office, award, big launch).</li></ol></div></section><section><div class="wrap"><span class="num">07</span><h2>Step 6: community, charity & content (ongoing)</h2><table><tr><th>Idea</th><th>How</th><th>Who</th></tr><tr><td>Charity partner</td><td>Raasta gives 6% to charity. Ask the charity to list Raasta on its supporters page with a link</td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Indian & Kerala associations</td><td>Indian Business & Professional Council, Kerala and Malayali associations in UAE: offer free NRI property sessions, sponsor events → listed on their site</td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Founders’ universities / alumni</td><td>Alumni news, alumni business directories</td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Job postings</td><td>Post jobs on LinkedIn, Bayt, university career pages: company profile links back</td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Podcasts & YouTube channels</td><td>Be a guest on Dubai property, expat or NRI finance channels: link in description</td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Guest articles</td><td>Write a useful article for an NRI finance or expat blog (not paid, not spammy): one link to a guide page</td><td><span class="pill p-both">Both</span></td></tr><tr><td>Unlinked mentions</td><td>Search Google for “Raasta Realty” every month. If a site mentions us without a link, send the thank-you email below</td><td><span class="pill p-us">Our team</span></td></tr><tr><td>Reddit & Quora</td><td>Answer questions in r/dubai, r/UAE, r/nri and Quora as a named agent. Link a guide only when it really answers the question</td><td><span class="pill p-raasta">Raasta</span></td></tr></table></div></section><section><div class="wrap"><span class="num">08</span><h2>Email templates</h2><p>Copy, fill the [brackets], and always personalise the first line. Short emails get more replies. Send from a named person’s email, not a generic one.</p><div class="kit"><div class="kit-h">1. To a journalist (with data)</div><pre>Subject: Dubai property data for your story: [topic, e.g. "Indian buyers in Dubai off-plan"]
+
+Hi [Name],
+
+I read your article on [their recent article] - [one line why it was useful].
+
+I'm [Name], [role] at Raasta Realty, a RERA-licensed agency in Al Barsha (ORN 49429). We work mostly with Indian and GCC buyers, and in [month] we saw:
+
+- [fact 1, e.g. 6 in 10 of our enquiries were for homes under AED 1.5M]
+- [fact 2, e.g. JVC and Dubai South were the most asked-about areas]
+- [fact 3, from DLD data]
+
+Happy to share the full numbers or give a quote for a future piece. I'm reachable on +971 52 936 8338.
+
+Thanks,
+[Name]
+Raasta Realty - www.raastarealty.com</pre></div><div class="kit"><div class="kit-h">2. To a developer (partner page)</div><pre>Subject: Raasta Realty - registered broker listing / partner page
+
+Hi [Relationship manager name],
+
+Thank you for the support on [project name]. We've sold [X units / promoted it to our Indian and GCC buyers].
+
+Does [Developer] list registered or partner agencies on its website or broker portal? If so, could Raasta Realty (RERA ORN 49429) be added, with a link to www.raastarealty.com?
+
+We also have a guide page for your projects here: www.raastarealty.com/developers/[slug]. Happy to share it with your marketing team or feature any upcoming launch.
+
+Best regards,
+[Name] | Raasta Realty | +971 52 936 8338</pre></div><div class="grid2"><div class="kit"><div class="kit-h">3. To the charity partner</div><pre>Subject: Raasta Realty - supporter listing
+
+Dear [Name],
+
+Raasta Realty gives 6% of its commission to [Charity name]. We'd love to tell our clients about your work.
+
+Do you have a supporters or partners page on your website? If so, could Raasta Realty be listed with a link to www.raastarealty.com? We will also add a page about your work on our website.
+
+Our logo and a short description are attached.
+
+With thanks,
+[Name] | Raasta Realty</pre></div><div class="kit"><div class="kit-h">4. To a community association</div><pre>Subject: Free Dubai property session for [Association] members
+
+Hi [Name],
+
+I'm [Name] from Raasta Realty, a RERA-licensed Dubai agency (ORN 49429). Many of your members ask how to buy property in Dubai from India - fees, Golden Visa, home loans for NRIs.
+
+We'd be happy to run a free 30-minute session (online or in person) for your members, with no sales pitch. Could it be listed on your events page, with a link to our guide: www.raastarealty.com/nri-investment-dubai?
+
+Thanks,
+[Name] | +971 52 936 8338</pre></div></div><div class="kit"><div class="kit-h">5. Mention without a link</div><pre>Subject: Thank you for mentioning Raasta Realty
+
+Hi [Name],
+
+Thank you for mentioning Raasta Realty in your article "[title]". We really appreciate it.
+
+Could you add a link to our website so readers can find us? www.raastarealty.com
+(Or the exact page: www.raastarealty.com/[page])
+
+Happy to help with any future story.
+
+Best,
+[Name] | Raasta Realty</pre></div><p>If no reply, send <b>one</b> polite follow-up after 5–7 days. Then stop.</p></div></section><section><div class="wrap"><span class="num">09</span><h2>What NOT to do</h2><div class="note warn"><ul class="dots"><li><b>Never buy links</b> or packages like “500 backlinks for $20” on Fiverr. Google can drop the whole site from rankings.</li><li>No link exchange schemes (“I link you, you link me”) with unrelated sites.</li><li>No private blog networks, spun articles, or comment spam on blogs and forums.</li><li>Don’t use different name, address or phone on different sites.</li><li>Don’t use the same keyword link text everywhere (e.g. always “best real estate agency Dubai”). Mostly use “Raasta Realty” or the website address.</li></ul></div></div></section><section><div class="wrap"><span class="num">10</span><h2>Tracking & monthly routine</h2><p>Keep one Google Sheet with these columns:</p><table><tr><th>Site</th><th>Type</th><th>Date contacted</th><th>Contact person</th><th>Status</th><th>Link URL (when live)</th><th>Notes</th></tr><tr><td>Gulf Madhyamam</td><td>Media</td><td>5 Jan</td><td>[journalist]</td><td>Waiting</td><td>—</td><td>Sent Q4 NRI data</td></tr><tr><td>Yellow Pages UAE</td><td>Directory</td><td>8 Jan</td><td>—</td><td>Live</td><td>yellowpages-uae.com/…</td><td>Free listing</td></tr></table><table class="nowrap1"><tr><th>When</th><th>Task</th><th>Who</th></tr><tr><td>Week 1</td><td>Business profiles (Step 2) + details folder (Step 1)</td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Weeks 2–4</td><td>Portals and directories (Step 3)</td><td><span class="pill p-both">Both</span></td></tr><tr><td>Every month</td><td>2 developer requests, 5–10 journalist pitches, 1 community activity</td><td><span class="pill p-raasta">Raasta</span></td></tr><tr><td>Every month</td><td>Check new backlinks in Search Console (Links report), find unlinked mentions, update the sheet, report</td><td><span class="pill p-us">Our team</span></td></tr><tr><td>Every 3 months</td><td>Market report → send to media</td><td><span class="pill p-both">Both</span></td></tr></table><p>About <b>2–3 hours a week</b> is enough. Results build slowly: most media and partner links come after the first 2–3 months of steady outreach.</p></div></section></main>
+<footer><div class="wrap">Raasta Realty Real Estate Brokers L.L.C · RERA ORN 49429 · Office 103, Rasis Business Center, Al Barsha 1, Dubai · Site lists and prices change: check each site before signing up.</div></footer>
+</body>
+</html>

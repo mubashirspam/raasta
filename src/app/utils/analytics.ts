@@ -87,7 +87,11 @@ export function setLeadUserData(user: { email?: string; phone?: string }) {
  * @param event  short snake_case name, e.g. "click_whatsapp"
  * @param props  optional extra data, e.g. { location: "hero" }
  */
-export function trackEvent(event: string, props: EventProps = {}) {
+export function trackEvent(
+  event: string,
+  props: EventProps = {},
+  opts: { eventId?: string } = {},
+) {
   if (typeof window === "undefined") return;
 
   // PostHog
@@ -128,8 +132,10 @@ export function trackEvent(event: string, props: EventProps = {}) {
   // Meta Pixel
   try {
     const metaEvent = META_EVENTS[event];
-    if (metaEvent) window.fbq?.("track", metaEvent, props);
-    else window.fbq?.("trackCustom", event, props);
+    // eventID lets Meta de-duplicate this with the server-side CAPI event
+    const meta = opts.eventId ? { eventID: opts.eventId } : undefined;
+    if (metaEvent) window.fbq?.("track", metaEvent, props, meta);
+    else window.fbq?.("trackCustom", event, props, meta);
   } catch {
     /* ignore */
   }

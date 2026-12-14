@@ -2,6 +2,9 @@ import { getPropertyBySlug } from "@/sanity/lib";
 import PropertyDetailsClient from "./PropertyDetailsClient";
 import { Metadata } from "next";
 import { SITE, SITE_URL } from "@/lib/site";
+import Link from "next/link";
+import { GUIDES } from "@/app/data/allGuides";
+import type { GuideProperty } from "@/app/data/guides";
 
 type Property = {
   title: string;
@@ -215,6 +218,38 @@ function buildFaqs(p: Property) {
   return faqs;
 }
 
+// Internal links (PLAN 4.11): property -> its area / developer / budget guides
+function RelatedGuides({ property }: { property: Property }) {
+  const p = { _id: "", ...property } as unknown as GuideProperty;
+  const links = GUIDES.filter(
+    (g) =>
+      /^\/(areas|developers)\//.test(g.path) ||
+      ["/golden-visa-dubai-property", "/properties/under-1-million-aed", "/properties/affordable-off-plan"].includes(g.path),
+  )
+    .filter((g) => g.matches(p))
+    .slice(0, 5);
+  if (!links.length) return null;
+  return (
+    <section className="max-w-4xl mx-auto px-6 pb-12" aria-labelledby="related-guides">
+      <h2 id="related-guides" className="text-2xl font-bold text-slate-900 mb-4">
+        Guides related to {property.title}
+      </h2>
+      <ul className="flex flex-wrap gap-3">
+        {links.map((g) => (
+          <li key={g.path}>
+            <Link
+              href={g.path}
+              className="inline-block rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:border-[#2EA8FF]"
+            >
+              {g.h1} {g.h1Accent} →
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function PropertyFaq({ property }: { property: Property }) {
   const faqs = buildFaqs(property);
   return (
@@ -257,6 +292,7 @@ export default async function PropertyDetailsPage({
         />
       )}
       <PropertyDetailsClient property={sanityProperty}>
+        {property && <RelatedGuides property={property} />}
         {property && <PropertyFaq property={property} />}
       </PropertyDetailsClient>
     </>

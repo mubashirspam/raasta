@@ -1,6 +1,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { PROFILE_PAGE_OVERRIDES } from "@/app/team/team";
+import { submitToIndexNow } from "@/lib/indexnow";
 
 // This API route is called by Sanity webhooks to trigger instant revalidation
 // Only revalidates when you actually publish/update content in Sanity
@@ -37,6 +38,11 @@ export async function POST(request: NextRequest) {
       case "property":
         pathsToRevalidate.add("/");
         pathsToRevalidate.add("/properties");
+        pathsToRevalidate.add("/properties/under-1-million-aed");
+        pathsToRevalidate.add("/golden-visa-dubai-property");
+        pathsToRevalidate.add("/nri-investment-dubai");
+        if (body.slug?.current)
+          pathsToRevalidate.add(`/properties/${body.slug.current}`);
         break;
 
       case "agent":
@@ -76,6 +82,10 @@ export async function POST(request: NextRequest) {
     await Promise.all(revalidationPromises);
 
     console.log("✅ Revalidated paths:", Array.from(pathsToRevalidate));
+
+    // Tell Bing & co. (and through Bing, ChatGPT/Copilot) to re-crawl now
+    const indexNow = await submitToIndexNow(Array.from(pathsToRevalidate));
+    console.log("📣 IndexNow:", indexNow);
 
     return NextResponse.json({
       revalidated: true,

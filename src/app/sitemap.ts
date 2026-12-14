@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getProperties, getTeamProfileSlugs } from "@/sanity/lib";
 import { PROFILE_PAGE_OVERRIDES } from "./team/team";
+import { GUIDES } from "./data/allGuides";
 
 const SITE_URL = "https://www.raastarealty.com";
 
@@ -69,6 +70,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  // SEO / AEO guide pages
+  const guidePages: MetadataRoute.Sitemap = GUIDES.map((g) => ({
+    url: `${SITE_URL}${g.path}`,
+    lastModified: new Date(g.updated),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  // Hubs + calculators
+  const hubPages: MetadataRoute.Sitemap = [
+    "/areas",
+    "/developers",
+    "/guides",
+    "/tools/mortgage-calculator",
+    "/tools/dld-fee-calculator",
+    "/tools/rental-yield-calculator",
+  ].map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: new Date("2026-12-14"),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   // Dynamic property pages
   let propertyPages: MetadataRoute.Sitemap = [];
   try {
@@ -101,5 +125,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Error fetching team profiles for sitemap:", error);
   }
 
-  return [...staticPages, ...propertyPages, ...teamPages];
+  return [...staticPages, ...guidePages, ...hubPages, ...propertyPages, ...teamPages];
 }

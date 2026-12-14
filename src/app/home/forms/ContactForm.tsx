@@ -35,7 +35,8 @@ const BUDGET_RANGES = [
 interface ContactFormProps {
   onSuccess?: () => void;
   variant?: "light" | "dark";
-  source?: "contact_form" | "contact_modal";
+  source?: "contact_form" | "contact_modal" | "landing_page" | "guide_page";
+  defaultBudget?: string;
 }
 
 interface FormData {
@@ -51,6 +52,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   onSuccess,
   variant = "light",
   source = "contact_form",
+  defaultBudget = "700K - 1M",
 }) => {
   const [formData, setFormData] = useState<FormData>({
     fullName: "",
@@ -58,7 +60,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     countryCode: "+971",
     phone: "",
     purpose: "investment",
-    budgetRange: "700K - 1M",
+    budgetRange: defaultBudget,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
@@ -74,6 +76,11 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     setSubmitStatus("idle");
     setErrorMessage("");
 
+    const eventId =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
     try {
       const response = await fetch("/api/submit-contact", {
         method: "POST",
@@ -83,6 +90,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         body: JSON.stringify({
           ...formData,
           source,
+          eventId,
           attribution: getAttribution(),
         }),
       });
@@ -102,7 +110,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         purpose: formData.purpose,
         budget: formData.budgetRange,
         form: source,
-      });
+      }, { eventId });
 
       // Reset form after successful submission
       setTimeout(() => {
@@ -112,7 +120,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           countryCode: "+971",
           phone: "",
           purpose: "investment",
-          budgetRange: "700K - 1M",
+          budgetRange: defaultBudget,
         });
         setSubmitStatus("idle");
         onSuccess?.();

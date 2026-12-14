@@ -61,7 +61,7 @@ function clip(text: string, max = 158) {
 
 function introFor(m: TeamMember) {
   const role = m.role || "Property Consultant";
-  return `${m.name.trim()} is a ${role} at ${SITE.name}, a RERA-licensed real estate brokerage in Dubai (ORN ${SITE.orn}), helping buyers, investors and overseas clients with off-plan and ready property across Dubai and Sharjah.`;
+  return `${m.name.trim()} is a ${role} at ${SITE.name} in Dubai, helping buyers, investors and overseas clients with off-plan and ready property across Dubai and Sharjah.`;
 }
 
 export async function generateMetadata({
@@ -152,7 +152,7 @@ export default async function TeamProfilePage({
     ...(m.yearsExperience ? [{ label: "Experience", value: `${m.yearsExperience}+ years` }] : []),
     ...(m.languages?.length ? [{ label: "Languages", value: m.languages.join(", ") }] : []),
     ...(m.areasServed?.length ? [{ label: "Areas covered", value: m.areasServed.join(", ") }] : []),
-    { label: "Brokerage", value: `${SITE.name} · ORN ${SITE.orn}` },
+    { label: "Company", value: SITE.name },
   ];
 
   return (
@@ -207,7 +207,7 @@ export default async function TeamProfilePage({
                   )}
                   <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-[11px] font-bold text-emerald-700 backdrop-blur">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    RERA-licensed brokerage
+                    {m.reraBrn ? `RERA BRN ${m.reraBrn}` : SITE.name}
                   </span>
                 </div>
               </div>
@@ -295,19 +295,16 @@ export default async function TeamProfilePage({
                 </div>
               ) : null}
 
-              {/* Trust note */}
-              <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
-                <h2 className="font-bold text-slate-900">Verified brokerage</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {firstName} works under Raasta Realty&apos;s RERA office licence (ORN {SITE.orn}).
-                  {m.reraBrn
-                    ? ` You can verify BRN ${m.reraBrn} in the Dubai Land Department's DubaiREST app.`
-                    : " You can verify any agent's Broker Registration Number (BRN) in the Dubai Land Department's DubaiREST app."}{" "}
-                  <Link href="/rera" className="font-semibold text-emerald-700 hover:underline">
-                    Our RERA compliance
-                  </Link>
-                </p>
-              </div>
+              {/* Trust note: only when the member's own BRN is on record */}
+              {m.reraBrn ? (
+                <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+                  <h2 className="font-bold text-slate-900">Verify {firstName}&apos;s registration</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {firstName}&apos;s Broker Registration Number (BRN) is {m.reraBrn}. You can verify it in
+                    the Dubai Land Department&apos;s DubaiREST app.
+                  </p>
+                </div>
+              ) : null}
             </div>
           </div>
 

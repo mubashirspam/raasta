@@ -62,7 +62,7 @@ work is necessary, but the GEO wins come mainly from Phases 7–8 (off-site).
 | 1.16 | Hero background image 1.2 MB PNG → 115 KB JPG, low fetch priority; map iframes lazy + titled; logo `sizes` fixed (was 100vw) | ✅ |
 | 1.17 | Junk gallery captions ("123", "fffff") hidden in code + Sanity validation (min 8 chars). **Rename those gallery items in Studio** | 🟡 🔒 |
 | 1.18 | Duplicate DOM blocks: logo marquee copy now `aria-hidden` with empty alt; check /about read-more copies | 🟡 |
-| 1.19 | IndexNow ping on Sanity publish (Bing/Yandex instant indexing) | ⬜ |
+| 1.19 | IndexNow ping on Sanity publish (Bing/Yandex instant indexing) | ✅ `src/lib/indexnow.ts`, pinged from `/api/revalidate`; `scripts/indexnow-submit-all.mjs` for a full resubmit |
 | 1.20 | `noindex` on raastarealty.homes CRM, or move lead forms on-site | 🔒 |
 | 1.21 | Run PageSpeed Insights on home + property page; fix LCP/CLS | ⬜ |
 
@@ -76,9 +76,9 @@ work is necessary, but the GEO wins come mainly from Phases 7–8 (off-site).
 | 2.4 | `BreadcrumbList` on property pages | ✅ |
 | 2.5 | `FAQPage` schema on property pages (generated from data) | ✅ |
 | 2.6 | `Person` schema for all 40 team members on /team + `ProfilePage` on each profile (BRN, languages, areas added when filled in Studio) | ✅ |
-| 2.7 | `VideoObject` for YouTube tours / gallery videos | ⬜ |
+| 2.7 | `VideoObject` for YouTube tours / gallery videos | ⬜ blocked: gallery videos need real titles + thumbnails first (1.17) |
 | 2.8 | `Review` / `AggregateRating` — only from verifiable Google reviews | ⬜ |
-| 2.9 | `Article` + author schema on blog / guides | ⬜ (Phase 5) |
+| 2.9 | `Article` + author schema on blog / guides | ✅ on guide pages (`GuidePage.tsx`); blog pending |
 | 2.10 | Validate everything in Rich Results Test + Schema.org validator | ⬜ |
 
 ## Phase 3 — Tracking, Google Ads & Meta Ads support
@@ -92,10 +92,10 @@ work is necessary, but the GEO wins come mainly from Phases 7–8 (off-site).
 | 3.5 | TikTok Pixel (env `NEXT_PUBLIC_TIKTOK_PIXEL_ID`) | ✅ |
 | 3.6 | One `trackEvent()` call → GA4 + PostHog + Google Ads + Meta + TikTok | ✅ |
 | 3.7 | Capture UTM / gclid / gbraid / fbclid / ttclid / msclkid + referrer + channel (incl. AI assistants) — first & last touch, saved on every contact lead in Sanity | ✅ |
-| 3.8 | Meta Conversions API (server-side) for leads — better match rate after iOS privacy | ⬜ |
+| 3.8 | Meta Conversions API (server-side) for leads — better match rate after iOS privacy | ✅ code (`src/lib/metaCapi.ts`) · 🔒 set `META_CAPI_TOKEN` in Vercel |
 | 3.9 | Google Ads Enhanced Conversions (`user_data` set on lead). Turn on "Enhanced conversions" in Google Ads too | ✅ |
 | 3.10 | Consent banner + Google Consent Mode v2 (denied by default in EEA/UK/CH) — also controls Meta, TikTok, PostHog | ✅ |
-| 3.11 | Dedicated ad landing pages (`/lp/golden-visa`, `/lp/off-plan`, `/lp/nri`) — noindex, fast, single CTA | ⬜ |
+| 3.11 | Dedicated ad landing pages (`/lp/golden-visa`, `/lp/off-plan`, `/lp/nri`) — noindex, fast, single CTA | ✅ `/lp/[slug]`, leads saved with source `landing_page` |
 | 3.12 | Create accounts + IDs and put them in Vercel env vars | 🔒 |
 
 ## Phase 4 — On-page
@@ -109,11 +109,11 @@ work is necessary, but the GEO wins come mainly from Phases 7–8 (off-site).
 | 4.5 | Property `og:type` fixed (was "article") | ✅ |
 | 4.6 | Descriptive alt text on property thumbnails | ✅ |
 | 4.7 | Developer logo alt text = "{name} logo" (numeric CMS names get a generic alt). **Fix numeric developer names in Studio** | ✅ |
-| 4.8 | Heading order fixes (H2 → H3 → H4) across sections | ⬜ |
-| 4.9 | Fix typos ("simpleReal estate", "It'sOur", "you should aware") | ⬜ |
+| 4.8 | Heading order fixes (H2 → H3 → H4) across sections | ✅ principles section h2→h4 skip fixed |
+| 4.9 | Fix typos ("simpleReal estate", "It'sOur", "you should aware") | ✅ |
 | 4.10 | Keyword-rich homepage H1 | 🔒 (0.6) |
-| 4.11 | Internal links: property → area page → developer page → 3 similar projects | ⬜ (after Phase 5) |
-| 4.12 | Visible breadcrumbs on property pages | ⬜ |
+| 4.11 | Internal links: property → area page → developer page → 3 similar projects | ✅ property → area / developer / budget guides |
+| 4.12 | Visible breadcrumbs on property pages | ✅ |
 
 ## Phase 5 — Content architecture (SEO + AEO)
 
@@ -124,31 +124,31 @@ updated" date, and internal links.
 | # | Section | Example URLs | Status |
 |---|---|---|---|
 | 5.1 | Sanity schemas for `area`, `developerPage`, `post`, `faq` | — | ⬜ |
-| 5.2 | Area guides | `/areas/business-bay`, `/areas/jvc`, `/areas/dubai-hills`, `/areas/dubai-south`, `/areas/dubai-land` | ⬜ |
-| 5.3 | Developer hubs | `/developers/emaar`, `/developers/damac`, `/developers/sobha` | ⬜ |
+| 5.2 | Area guides | `/areas/business-bay`, `/areas/jvc`, `/areas/dubai-hills`, `/areas/dubai-south`, `/areas/dubai-land` | ✅ `/areas` + 5 guides (`data/areaGuides.ts`) |
+| 5.3 | Developer hubs | `/developers/emaar`, `/developers/damac`, `/developers/sobha` | ✅ `/developers` + Emaar, DAMAC, Sobha, Danube |
 | 5.4 | Expand the 6 project pages to 800+ words (payment plan, handover, unit mix, floor plans) | `/properties/*` | 🔒 content |
-| 5.5 | Golden Visa hub | `/golden-visa-dubai-property` | ⬜ |
-| 5.6 | NRI investor hub (+ Hindi/Malayalam later) | `/nri-investment-dubai` | ⬜ |
-| 5.7 | Budget pages ("cheap" → affordable intent) | `/properties/under-1-million-aed`, `/properties/affordable-off-plan` | ⬜ |
+| 5.5 | Golden Visa hub | `/golden-visa-dubai-property` | ✅ |
+| 5.6 | NRI investor hub (+ Hindi/Malayalam later) | `/nri-investment-dubai` | ✅ (English; Hindi/Malayalam pending) |
+| 5.7 | Budget pages ("cheap" → affordable intent) | `/properties/under-1-million-aed`, `/properties/affordable-off-plan` | ✅ |
 | 5.8 | Luxury pages ("rich" intent) | `/properties/luxury-villas`, `/properties/branded-residences` | ⬜ |
-| 5.9 | Calculators (link magnets) | `/tools/mortgage-calculator`, `/tools/dld-fee-calculator`, `/tools/rental-yield-calculator` | ⬜ |
-| 5.10 | Comparison pages | `/guides/off-plan-vs-ready`, `/guides/jvc-vs-dubai-south` | ⬜ |
+| 5.9 | Calculators (link magnets) | `/tools/mortgage-calculator`, `/tools/dld-fee-calculator`, `/tools/rental-yield-calculator` | ✅ `/tools/*` |
+| 5.10 | Comparison pages | `/guides/off-plan-vs-ready`, `/guides/jvc-vs-dubai-south` | 🟡 `/guides/off-plan-vs-ready` done; `jvc-vs-dubai-south` pending |
 | 5.11 | Blog / insights (2 per week) | `/insights/*` | ⬜ |
 | 5.12 | Quarterly market report from DLD data | `/market-reports/q1-2027` | ⬜ |
 | 5.13 | Team page + individual profiles (profiles go live once a bio is added in Studio) | `/team`, `/team/[slug]` | ✅ page · 🔒 bios/BRNs |
-| 5.14 | "Why Raasta" proof page: ORN, licence, charity impact report, verified reviews | `/why-raasta` | ⬜ |
+| 5.14 | "Why Raasta" proof page: ORN, licence, charity impact report, verified reviews | `/why-raasta` | ✅ (no reviews yet: add once real Google reviews exist) |
 
 ## Phase 6 — AEO (answer engines, AI Overviews, voice)
 
 | # | Task | Status |
 |---|---|---|
-| 6.1 | Every content page opens with a direct 40–60 word answer to its main question | ⬜ |
-| 6.2 | H2/H3 phrased as real questions ("How much is the DLD fee?") | ⬜ |
+| 6.1 | Every content page opens with a direct 40–60 word answer to its main question | 🟡 done on all guide pages; home/properties pending |
+| 6.2 | H2/H3 phrased as real questions ("How much is the DLD fee?") | 🟡 done on guide pages |
 | 6.3 | FAQ block + `FAQPage` schema on property, area, Golden Visa, NRI and contact pages | 🟡 (property pages done) |
-| 6.4 | Tables for prices, yields, payment plans (AI engines extract tables well) | ⬜ |
+| 6.4 | Tables for prices, yields, payment plans (AI engines extract tables well) | 🟡 done on guide pages |
 | 6.5 | "People Also Ask" mining for each target keyword → answer on page | ⬜ |
-| 6.6 | `speakable` schema on key answer blocks | ⬜ |
-| 6.7 | Keep facts dated ("As of Dec 2026…") so engines trust freshness | ⬜ |
+| 6.6 | `speakable` schema on key answer blocks | ✅ `speakable` on guide answer blocks |
+| 6.7 | Keep facts dated ("As of Dec 2026…") so engines trust freshness | ✅ "Last updated" on guide pages |
 
 ## Phase 7 — GEO (ChatGPT / Claude / Gemini / Perplexity / Meta AI)
 
@@ -195,7 +195,7 @@ updated" date, and internal links.
 | 10.2 | Bing Webmaster Tools + submit sitemap | 🔒 |
 | 10.3 | Connect Ahrefs or Semrush; baseline DR, referring domains, keyword positions | 🔒 |
 | 10.4 | GA4 events: `generate_lead`, `click_whatsapp`, `click_call`, `click_book_call`, `view_property` (mark them as key events in GA4) | ✅ |
-| 10.5 | Track AI referrals in GA4 (chatgpt.com, perplexity.ai, gemini.google.com, claude.ai, copilot) | ⬜ |
+| 10.5 | Track AI referrals in GA4 (chatgpt.com, perplexity.ai, gemini.google.com, claude.ai, copilot) | ✅ `ai_referral` event (mark as key event in GA4) |
 | 10.6 | Monthly report: rankings, AI mentions (7.11), leads by source | ⬜ |
 
 ---

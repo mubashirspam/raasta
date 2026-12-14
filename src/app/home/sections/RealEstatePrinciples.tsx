@@ -93,7 +93,7 @@ const CONTENT_STEPS = [
     id: "promise",
     title: "The Raasta Promise",
     content:
-      '"Here are the 4 important things you should aware before investing in Dubai."',
+      '"Here are the 4 important things you should be aware of before investing in Dubai."',
     icon: Heart,
     gradient: "from-emerald-500 via-teal-500 to-cyan-500",
     shadow: "shadow-emerald-500/20",
@@ -200,9 +200,9 @@ const MobileVisionSlider = ({ cards }: { cards: typeof VISION_CARDS }) => {
 
                     {/* Text Overlay on Image */}
                     <div className="absolute bottom-3 left-4 right-4 z-20 text-left">
-                      <h4 className="text-xl font-bold text-white leading-tight shadow-black/50 drop-shadow-md">
+                      <h3 className="text-xl font-bold text-white leading-tight shadow-black/50 drop-shadow-md">
                         {card.title}
-                      </h4>
+                      </h3>
                     </div>
                   </div>
 
@@ -356,10 +356,10 @@ export const RealEstatePrinciples: React.FC = () => {
           {/* 1. Intro Statement */}
           <RevealSection>
             <div className="text-center max-w-4xl mx-auto px-4">
-              <h4 className="text-xl sm:text-xl md:text-2xl font-semibold text-slate-800 leading-relaxed">
+              <h3 className="text-xl sm:text-xl md:text-2xl font-semibold text-slate-800 leading-relaxed">
                 "At Raasta Realty, we don't begin with selling a project. We
                 begin with understanding "
-              </h4>
+              </h3>
             </div>
           </RevealSection>
 
@@ -390,9 +390,9 @@ export const RealEstatePrinciples: React.FC = () => {
                       <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-lg">
                         <Lightbulb className="w-6 h-6 text-white" />
                       </div>
-                      <h4 className="text-2xl font-bold text-white">
+                      <h3 className="text-2xl font-bold text-white">
                         The Road Map
-                      </h4>
+                      </h3>
                     </div>
                     <ExpandableText content={CONTENT_STEPS[1].content} />
                   </div>
@@ -414,9 +414,9 @@ export const RealEstatePrinciples: React.FC = () => {
                       <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shadow-lg">
                         <Target className="w-6 h-6 text-white" />
                       </div>
-                      <h4 className="text-2xl font-bold text-white">
+                      <h3 className="text-2xl font-bold text-white">
                         The Process
-                      </h4>
+                      </h3>
                     </div>
                     <ExpandableText content={CONTENT_STEPS[2].content} />
                   </div>
@@ -512,9 +512,9 @@ export const RealEstatePrinciples: React.FC = () => {
 
                             {/* Text Overlay on Image */}
                             <div className="absolute bottom-3 left-3 right-3 z-20">
-                              <h4 className="text-base font-bold text-white leading-tight shadow-black/50 drop-shadow-md">
+                              <h3 className="text-base font-bold text-white leading-tight shadow-black/50 drop-shadow-md">
                                 {card.title}
-                              </h4>
+                              </h3>
                             </div>
                           </div>
 

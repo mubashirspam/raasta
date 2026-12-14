@@ -52,6 +52,8 @@ export const contactSubmission = defineType({
         list: [
           { title: "Contact Form", value: "contact_form" },
           { title: "Contact Modal", value: "contact_modal" },
+          { title: "Ad Landing Page", value: "landing_page" },
+          { title: "Guide Page", value: "guide_page" },
         ],
       },
       validation: (Rule) => Rule.required(),

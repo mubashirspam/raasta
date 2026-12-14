@@ -19,15 +19,15 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Our Team: RERA-Licensed Dubai Property Consultants",
+  title: "Our Team: Dubai Property Consultants",
   description:
-    "Meet the Raasta Realty team: founders, managers and RERA-licensed property consultants helping buyers, investors and NRIs find the right home in Dubai.",
+    "Meet the Raasta Realty team: founders, managers and property consultants helping buyers, investors and NRIs find the right home in Dubai.",
   alternates: { canonical: `${SITE_URL}/team` },
   openGraph: {
     images: ["/opengraph-image"],
     title: "Meet the Raasta Realty Team",
     description:
-      "Founders, managers and RERA-licensed property consultants at Raasta Realty, Dubai.",
+      "Founders, managers and property consultants at Raasta Realty, Dubai.",
     url: `${SITE_URL}/team`,
   },
 };
@@ -260,7 +260,7 @@ export default async function TeamPage() {
     { value: `${total}+`, label: "Team members" },
     { value: `${SITE.languages.length}`, label: "Languages spoken" },
     { value: "6%", label: "Of commission to charity" },
-    { value: SITE.orn, label: "RERA ORN" },
+    { value: SITE.foundingDate, label: "Founded" },
   ];
 
   return (
@@ -301,7 +301,7 @@ export default async function TeamPage() {
               ))}
             </div>
             <span className="rounded-full border border-emerald-200 bg-white/80 px-3 py-1.5 text-xs font-bold text-emerald-700 shadow-sm backdrop-blur">
-              RERA-licensed · ORN {SITE.orn}
+              Al Barsha, Dubai
             </span>
           </div>
 
@@ -529,9 +529,8 @@ export default async function TeamPage() {
                   How do I check a Raasta Realty agent is licensed?
                 </h2>
                 <p className="mt-4 leading-relaxed text-slate-600">
-                  Every consultant works under our RERA office licence (ORN {SITE.orn}). Verify
-                  any agent&apos;s Broker Registration Number (BRN) in the Dubai Land
-                  Department&apos;s DubaiREST app.
+                  Ask the agent for their Broker Registration Number (BRN) and check it in
+                  the Dubai Land Department&apos;s DubaiREST app.
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">

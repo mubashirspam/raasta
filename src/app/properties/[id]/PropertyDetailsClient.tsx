@@ -194,13 +194,20 @@ export default function PropertyDetailsClient({
           </div>
 
           <div className="absolute top-28 left-6 z-20">
-            <Link
-              href="/properties"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full text-white hover:bg-white hover:text-slate-900 transition-all"
-            >
-              <ArrowLeft size={16} />
-              <span>Back</span>
-            </Link>
+            <nav aria-label="Breadcrumb">
+              <ol className="inline-flex flex-wrap items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full text-sm text-white">
+                <li>
+                  <Link href="/properties" className="inline-flex items-center gap-1 hover:underline" aria-label="Back to properties">
+                    <ArrowLeft size={14} />
+                  </Link>
+                </li>
+                <li><Link href="/" className="hover:underline">Home</Link></li>
+                <li aria-hidden="true">/</li>
+                <li><Link href="/properties" className="hover:underline">Properties</Link></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="max-w-[40vw] truncate font-semibold">{property.title}</li>
+              </ol>
+            </nav>
           </div>
 
           <div className="absolute bottom-0 left-0 w-full z-20 px-6 pb-12">

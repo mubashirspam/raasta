@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Raasta Realty: Website & Google Growth Report</title>
+<style>
+:root { --ink:#0f172a; --body:#334155; --quiet:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#fff; --accent:#0d9488; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; background:var(--bg); color:var(--body); font-size:16.5px; line-height:1.7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width:980px; margin:0 auto; padding:0 28px; }
+h1,h2,h3 { color:var(--ink); line-height:1.25; letter-spacing:-0.01em; }
+h2 { font-size:30px; margin:0 0 14px; } h3 { font-size:18px; margin:0 0 10px; }
+p { margin:0 0 14px; } a { color:var(--accent); }
+.topbar { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+.topbar .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:10px; padding-bottom:10px; font-size:14px; }
+.topbar b { color:var(--ink); }
+.lang { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+.lang a, .lang span { padding:6px 14px; text-decoration:none; font-weight:700; font-size:13px; }
+.lang span { background:#0f172a; color:#fff; } .lang a { color:var(--ink); background:#fff; }
+.cover { background:linear-gradient(160deg,#ecfdf5 0%,#fff 45%,#ecfeff 100%); border-bottom:1px solid var(--line); }
+.cover .wrap { padding-top:56px; padding-bottom:52px; }
+.eyebrow { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#047857; background:#d1fae5; border:1px solid #a7f3d0; padding:5px 12px; border-radius:999px; }
+.cover h1 { font-size:50px; margin:18px 0 12px; font-weight:900; }
+.cover h1 span { background:linear-gradient(90deg,#10b981,#14b8a6,#06b6d4); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead { font-size:18.5px; color:var(--ink); }
+.meta { color:var(--quiet); font-size:14px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:32px; }
+.kpi { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.kpi b { display:block; font-size:28px; color:var(--ink); font-weight:900; }
+.kpi span { font-size:13.5px; color:var(--quiet); line-height:1.5; display:block; }
+.gloss { margin-top:26px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 22px; }
+.gloss h3 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:#047857; }
+.gloss dl { display:grid; grid-template-columns:repeat(2,1fr); gap:10px 28px; margin:0; }
+.gloss dl > div:last-child:nth-child(odd) { grid-column:1 / -1; }
+.gloss dt { font-weight:800; color:var(--ink); } .gloss dd { margin:0 0 4px; color:var(--body); font-size:15px; }
+section { padding:52px 0; border-bottom:1px solid var(--line); }
+section:nth-of-type(even) { background:#fff; }
+.num { display:inline-block; font-size:12px; font-weight:800; color:var(--accent); letter-spacing:.12em; margin-bottom:6px; }
+.figure { background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px; margin:20px 0 8px; }
+.figure svg { width:100%; height:auto; display:block; }
+.caption { font-size:13px; color:var(--quiet); margin:0 0 18px; }
+.note { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:14px; padding:14px 18px; font-size:15px; margin:16px 0 0; }
+table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; font-size:15px; margin:16px 0; }
+th { text-align:left; background:#f1f5f9; color:var(--ink); font-weight:700; padding:12px 14px; font-size:13.5px; }
+td { padding:12px 14px; border-top:1px solid var(--line); vertical-align:top; }
+td:first-child { font-weight:600; color:var(--ink); }
+.nowrap1 td:first-child { white-space:nowrap; }
+.pill { display:inline-block; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+.p-raasta { background:#fef3c7; color:#92400e; } .p-us { background:#dbeafe; color:#1e40af; } .p-both { background:#ede9fe; color:#5b21b6; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 22px; }
+ul.check { list-style:none; padding:0; margin:0; }
+ul.check li { position:relative; padding:8px 0 8px 32px; border-bottom:1px dashed var(--line); }
+ul.check li:last-child { border-bottom:0; }
+ul.check li::before { content:""; position:absolute; left:0; top:12px; width:18px; height:18px; border:2px solid #94a3b8; border-radius:5px; }
+ul.dots { padding-left:22px; margin:0 0 14px; } ul.dots li { margin:4px 0; }
+ol.steps { padding-left:0; list-style:none; counter-reset:s; margin:0; }
+ol.steps li { counter-increment:s; position:relative; padding:12px 0 12px 52px; border-bottom:1px solid var(--line); }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:10px; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#10b981,#14b8a6); color:#fff; font-weight:800; display:grid; place-items:center; }
+footer { padding:32px 0 56px; color:var(--quiet); font-size:13px; }
+@media (max-width:760px) { .cover h1 { font-size:34px; } .kpis,.grid2,.gloss dl { grid-template-columns:1fr 1fr; } table { font-size:13.5px; display:block; overflow-x:auto; } }
+@media print { .topbar { display:none; } body { background:#fff; font-size:12.5px; } section { padding:26px 0; } .figure,table,.card,.gloss { break-inside:avoid; } h2 { break-after:avoid; } .cover { break-after:page; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><b>Raasta Realty</b><div class="lang"><span>English</span><a href="raasta-seo-report-malayalam.html">മലയാളം</a></div></div></div>
+<header class="cover"><div class="wrap">
+<span class="eyebrow">Raasta Realty · RERA ORN 49429</span>
+<h1>Website & Google growth report<br><span>in simple words</span></h1>
+<p class="lead" style="max-width:760px">How the new website pages help buyers find Raasta on Google and on AI apps like ChatGPT, what results to expect in 12 months, and what each team needs to do.</p>
+<p class="meta">December 2026 · raastarealty.com</p>
+<div class="kpis"><div class="kpi"><b>62 of 100</b><span>top buyer searches now have a Raasta page (before: 25)</span></div><div class="kpi"><b>24</b><span>new pages added to the website</span></div><div class="kpi"><b>3</b><span>ways buyers reach us: Google, Bing, AI apps</span></div><div class="kpi"><b>6–12</b><span>months for full results. SEO is slow, but it lasts</span></div></div>
+<div class="gloss"><h3>Words used in this report</h3><dl><div><dt>SEO</dt><dd>Work that helps our website show up on Google when people search.</dd></div><div><dt>AI apps</dt><dd>ChatGPT, Gemini, Perplexity, Claude. People ask them questions and they suggest companies.</dd></div><div><dt>Lead</dt><dd>A buyer who contacts us by phone, WhatsApp or the website form.</dd></div><div><dt>Ranking</dt><dd>Where our page appears on Google. Top 10 = the first page of results.</dd></div><div><dt>Backlinks</dt><dd>Links to our website from other websites (news, developers, directories). Google counts each good one as a vote of trust.</dd></div></dl></div>
+</div></header>
+<main><section><div class="wrap"><span class="num">01</span><h2>In short</h2><p class="lead">Before, the website had pages for <b>25</b> of the 100 things Dubai buyers search for most. <b>Now it has pages for 62.</b></p><ul class="dots"><li>Example searches we now answer: “Golden Visa property Dubai”, “buy Dubai property from India”, “cheap flats in JVC”.</li><li>Every page ends with a WhatsApp button and a form, so a visitor can easily become a lead.</li><li>Results take time: first results in <b>2–4 months</b>, regular leads after about <b>6 months</b>. This only works if both teams do the regular work in section 6.</li></ul><div class="note"><b>Honest note:</b> nobody can promise page 1 for very big searches like “Dubai real estate”. Big websites like Bayut and Property Finder own those. We aim for smaller, specific searches that we can win.</div></div></section><section><div class="wrap"><span class="num">02</span><h2>How it works</h2><p>A buyer can find us in 3 ways:</p><ol class="steps"><li><b>Google search.</b> Most people still start here.</li><li><b>Bing.</b> Smaller than Google, but ChatGPT and Microsoft Copilot use Bing’s results.</li><li><b>AI apps</b> like Gemini and Perplexity. They read websites and suggest companies to the buyer.</li></ol><div class="figure"><svg viewBox="0 0 760 330" role="img" aria-label="All 3 routes bring the buyer to one Raasta page that turns visits into leads" font-family="inherit" font-size="13">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<text x="0" y="22" font-size="16" font-weight="700" fill="#0f172a">All 3 routes bring the buyer to one Raasta page that turns visits into leads</text>
+<g fill="none" stroke="#94a3b8" stroke-width="1.4">
+<path d="M150 190H166V120H182" marker-end="url(#arr)"/><path d="M150 190H182" marker-end="url(#arr)"/><path d="M150 190H166V260H182" marker-end="url(#arr)"/>
+<path d="M392 120H424" marker-end="url(#arr)"/><path d="M392 190H424" marker-end="url(#arr)"/><path d="M392 260H424" marker-end="url(#arr)"/>
+<path d="M599 145H637" marker-end="url(#arr)"/><path d="M697 177V217" marker-end="url(#arr)"/><path d="M637 255H603" marker-end="url(#arr)"/>
+</g>
+<rect x="0" y="146" width="150" height="88" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="12" y="172" font-weight="700" fill="#0f172a">A buyer asks</text><text x="12" y="194" font-size="11.5" fill="#64748b">“Golden Visa</text><text x="12" y="212" font-size="11.5" fill="#64748b">property Dubai?”</text>
+<rect x="182" y="92" width="210" height="56" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="194" y="115" font-weight="700" fill="#0f172a">Google search</text><text x="194" y="135" font-size="11.5" fill="#64748b">Shows our page in results</text>
+<rect x="182" y="162" width="210" height="56" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="194" y="185" font-weight="700" fill="#0f172a">Bing</text><text x="194" y="205" font-size="11.5" fill="#64748b">ChatGPT and Copilot use it</text>
+<rect x="182" y="232" width="210" height="56" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="194" y="255" font-weight="700" fill="#0f172a">AI apps</text><text x="194" y="275" font-size="11.5" fill="#64748b">Gemini, Perplexity, Claude</text>
+<rect x="424" y="92" width="175" height="196" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text x="438" y="117" font-weight="800" fill="#065f46">Raasta page</text><text x="438" y="144" font-size="12" fill="#0f172a">✓ Clear answer first</text><text x="438" y="166" font-size="12" fill="#0f172a">✓ Our live projects</text><text x="438" y="188" font-size="12" fill="#0f172a">✓ Questions &amp; answers</text><text x="438" y="210" font-size="12" fill="#0f172a">✓ RERA ORN 49429</text><text x="438" y="232" font-size="12" fill="#0f172a">✓ WhatsApp and form</text>
+<rect x="637" y="113" width="120" height="64" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="649" y="135" font-weight="700" fill="#0f172a">Lead</text><text x="649" y="153" font-size="11.5" fill="#64748b">We record where</text><text x="649" y="169" font-size="11.5" fill="#64748b">it came from</text>
+<rect x="637" y="217" width="120" height="72" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="649" y="239" font-weight="700" fill="#0f172a">Report</text><text x="649" y="257" font-size="11.5" fill="#64748b">Every month,</text><text x="649" y="273" font-size="11.5" fill="#64748b">by lead source</text>
+<text x="757" y="312" text-anchor="end" font-size="11.5" fill="#64748b">We use the report to improve pages</text>
+</svg></div><p>All 3 routes lead to the same Raasta page. That page gives a clear answer, shows our projects, and has WhatsApp and a form. We record where every lead came from, and every month we use that to improve the pages.</p></div></section><section><div class="wrap"><span class="num">03</span><h2>What we built</h2><p>We added 24 new pages and some tracking tools. Here is what each group does:</p><table><tr><th>What</th><th>Pages</th><th>Example search</th><th>How it helps Raasta</th></tr><tr><td>Buyer guides</td><td>Golden Visa, Buying from India (NRI), Under AED 1 million, Cheaper off-plan, Off-plan vs ready</td><td>“golden visa property Dubai”</td><td>Buyers find us before they choose an agent</td></tr><tr><td>Area guides</td><td>Business Bay, JVC, Dubai Hills, Dubai South, Dubailand</td><td>“property for sale in JVC”</td><td>Shows our projects in each area</td></tr><tr><td>Developer pages</td><td>Emaar, DAMAC, Sobha, Danube</td><td>“Emaar new launch”</td><td>For buyers who already know which developer they like</td></tr><tr><td>Calculators</td><td>Mortgage, DLD fee, Rental income</td><td>“DLD fee calculator”</td><td>People save them, come back and share them</td></tr><tr><td>Trust page</td><td>Why Raasta</td><td>“is Raasta Realty genuine”</td><td>AI apps can check our RERA number, office, languages and 6% charity</td></tr><tr><td>Ad pages</td><td>Golden Visa, Off-plan, NRI</td><td>Only for paid ads</td><td>Just one form and WhatsApp, so ad money turns into leads</td></tr><tr><td>Tracking</td><td>Every form records where the lead came from</td><td>—</td><td>We can see which channel brings leads, and spend money there</td></tr></table><p>Every page starts with a short, direct answer, uses questions as headings, and ends with questions and answers. This is the style AI apps like to quote.</p></div></section><section><div class="wrap"><span class="num">04</span><h2>How many searches we now cover</h2><p>We made a list of the 100 searches Dubai buyers use most. A search can only bring visitors if we have a page for it.</p><div class="figure"><svg id="coverage" viewBox="0 0 760 420" role="img" aria-label="Raasta now has a page for 62 of 100 searches, up from 25" font-family="inherit" font-size="12.5"></svg></div><p class="caption">Source: Raasta’s list of 100 target searches, checked against the website · December 2026.</p><p><b>Biggest jump:</b> Golden Visa, budget homes, areas and Indian buyers. We had no pages for these before. <b>Still missing:</b> 38 searches, mostly blog topics, luxury homes and more areas like Dubai Marina and Palm Jumeirah. These come next.</p></div></section><section><div class="wrap"><span class="num">05</span><h2>What to expect</h2><p><b>Ads</b> bring leads from the first week, but they stop when you stop paying. <b>SEO</b> is slow at the start, then keeps growing without paying for every click.</p><div class="figure"><svg id="growth" viewBox="0 0 760 410" role="img" aria-label="SEO starts slowly, then grows faster after month 6" font-family="inherit" font-size="12.5"></svg></div><p class="caption">This is an example of the usual shape of SEO growth. It is not a promise of exact numbers.</p><table class="nowrap1"><tr><th>When</th><th>What happens</th><th>Our goal</th></tr><tr><td>Months 1–2</td><td>Google and Bing find the new pages. Google Business Profile and tracking start.</td><td>All main pages on Google within 6 weeks</td></tr><tr><td>Months 3–4</td><td>Area, Golden Visa and calculator pages start showing for some searches. First visitors from AI apps.</td><td>At least 5 searches on Google’s first page</td></tr><tr><td>Months 5–6</td><td>Regular visitors and enquiries. More Google reviews.</td><td>Leads from Google every week. 30+ Google reviews</td></tr><tr><td>Months 7–12</td><td>Blog posts, reviews and backlinks add up, so rankings and AI suggestions keep growing.</td><td>At least 25 searches on the first page. AI apps suggest Raasta</td></tr></table><div class="note">These are starting goals. We will agree the final goals with Raasta after the first month of real data. Growth only continues if the regular work in the next section is done.</div></div></section><section><div class="wrap"><span class="num">06</span><h2>Regular work</h2><p>The pages are the base. Rankings grow only with regular fresh activity on top. Both teams together need about <b>6–8 hours a week</b>.</p><table><tr><th>Task</th><th>How often</th><th>Who</th><th>Why</th></tr><tr><td>Add new projects and update prices in Studio</td><td>When a launch happens</td><td><span class="pill p-raasta">Raasta</span></td><td>Guide pages show new projects automatically</td></tr><tr><td>Post on Google Business Profile (project, tip or team photo)</td><td>Once a week</td><td><span class="pill p-raasta">Raasta</span></td><td>Helps us show up on Google Maps and “near me” searches</td></tr><tr><td>Ask every happy client for a Google review</td><td>After every deal or viewing</td><td><span class="pill p-raasta">Raasta</span></td><td>People and AI apps look at reviews first</td></tr><tr><td>Blog article (market news, project review, how-to)</td><td>1 a week (2 is better)</td><td><span class="pill p-both">Both</span></td><td>Each article brings new searches</td></tr><tr><td>Email newsletter (new launches, one market tip, one guide)</td><td>Once a month</td><td><span class="pill p-both">Both</span></td><td>Brings past visitors back. Old clients refer friends</td></tr><tr><td>Short video or project tour on YouTube and Instagram</td><td>2 a month</td><td><span class="pill p-raasta">Raasta</span></td><td>Google and Gemini give YouTube a lot of weight</td></tr><tr><td>Answer buyer questions on Reddit and Quora (as a named agent)</td><td>2–3 a week</td><td><span class="pill p-raasta">Raasta</span></td><td>AI apps quote helpful answers like these</td></tr><tr><td>AI check: ask ChatGPT, Gemini, Perplexity and Claude our 100 questions</td><td>Once a month</td><td><span class="pill p-us">Our team</span></td><td>Shows if AI apps suggest Raasta</td></tr><tr><td>Report: rankings, visitors and leads</td><td>Once a month</td><td><span class="pill p-us">Our team</span></td><td>What changed and what to do next, on one page</td></tr><tr><td>Update facts in the guides (visa rules, fees)</td><td>Every 3 months</td><td><span class="pill p-both">Both</span></td><td>Old facts reduce trust</td></tr><tr><td>Market report using Dubai Land Department data</td><td>Every 3 months</td><td><span class="pill p-both">Both</span></td><td>Media and AI apps quote our own numbers</td></tr><tr><td>Get backlinks: news mentions, “best agency” lists, developer partner pages, directories</td><td>Once a month</td><td><span class="pill p-both">Both</span></td><td>Google ranks sites higher when trusted sites link to them. AI apps notice it too</td></tr></table><div class="note"><b>What are backlinks?</b> A backlink is a link to raastarealty.com from another website. Example: a Gulf News article says “according to Raasta Realty…” and links to us. Google treats each good backlink as a vote of trust, so more good backlinks = higher rankings. <b>Quality matters more than number:</b> one link from Khaleej Times or Emaar is worth more than 100 from unknown sites. We never buy links, because Google can punish that.<br><br><b>Where Raasta can get them:</b> news articles (our quarterly market report gives journalists numbers to quote) · “best real estate agencies in Dubai” lists · partner-agent pages on Emaar, DAMAC, Sobha and Danube websites · Bayut, Property Finder and business directories · helpful answers on Reddit and Quora that link to our guides.</div></div></section><section><div class="wrap"><span class="num">07</span><h2>Who does what</h2><p>Our team handles the website, tracking and reports. Raasta owns the accounts, the local knowledge and the client relationships. Nobody else can do that part.</p><table><tr><th>Area</th><th><span class="pill p-us">Our team</span></th><th><span class="pill p-raasta">Raasta</span></th></tr><tr><td>Website</td><td>Build and look after pages, speed, fixes</td><td>Approve new pages and wording</td></tr><tr><td>Content</td><td>Page layout, SEO advice, publishing</td><td>Market knowledge, blog topics, checking facts</td></tr><tr><td>Project listings</td><td>Pages that show projects automatically</td><td>Add and update projects in Studio</td></tr><tr><td>Google and Bing</td><td>Sitemap and technical work</td><td>Own Search Console, Bing Webmaster and Business Profile; give us access</td></tr><tr><td>Reviews</td><td>Review link and message template</td><td>Ask clients, reply to every review</td></tr><tr><td>Ads and tracking</td><td>Ad pages and lead tracking</td><td>Ad accounts, budget, Pixel IDs, Meta token</td></tr><tr><td>Backlinks</td><td>Find link chances, track new backlinks every month</td><td>Use contacts with developers, media and directories to get listed</td></tr><tr><td>AI apps</td><td>Monthly check</td><td>Reddit/Quora answers, YouTube videos, media contacts</td></tr><tr><td>Newsletter</td><td>Template, sign-up form, sending setup</td><td>Monthly content and approval</td></tr><tr><td>Reports</td><td>Monthly report and advice</td><td>30-minute meeting each month</td></tr></table></div></section><section><div class="wrap"><span class="num">08</span><h2>What we need from Raasta now</h2><p>We need these to get results. The first four are the most important.</p><div class="grid2"><div class="card"><h3>Accounts and access</h3><ul class="check"><li>Create or confirm the Google Business Profile for the Al Barsha office, and add us as a manager</li><li>Set up Google Search Console and Bing Webmaster Tools, and give us access</li><li>If running ads: create Google Ads, Meta and TikTok accounts and send the Pixel IDs</li><li>Create the Meta Conversions API token and share it</li></ul></div><div class="card"><h3>Facts to confirm</h3><ul class="check"><li>Office: confirm Al Barsha 1 (Rasis Business Center) as the official address, with the exact map pin</li><li>Office hours</li><li>Official social media links (especially Instagram)</li><li>“AED 2.5B+ sold”, “500+ clients” and “98%” on the website: what are they based on? Or remove them</li><li>Approve the new homepage heading</li></ul></div><div class="card" style="grid-column:1 / -1"><h3>Content</h3><ul class="check"><li>Founder profiles, and each agent’s RERA BRN, languages and areas</li><li>More details for each project: units, floor plans, handover date, payment plan</li><li>Fix gallery names in Studio like “.” and “123”</li><li>Read the Golden Visa, NRI and calculator pages and confirm the facts are right</li><li>Decide who writes the weekly blog and who answers on Reddit and Quora</li></ul></div></div></div></section><section><div class="wrap"><span class="num">09</span><h2>How we measure results</h2><p><b>Leads matter most.</b> Visitors alone don’t bring business. Every month you get a one-page report in the first week, and a 30-minute meeting.</p><table><tr><th>What we measure</th><th>Where from</th><th>Good result</th></tr><tr><td>Leads by source (Google, AI, ads, social)</td><td>Website forms</td><td>Google and AI leads go up every month</td></tr><tr><td>WhatsApp and call clicks</td><td>Website tracking</td><td>Go up with visitors</td></tr><tr><td>Visitors from AI apps</td><td>Google Analytics</td><td>First visitors by month 3</td></tr><tr><td>Searches where we are on Google’s first page</td><td>Google Search Console</td><td>More every month</td></tr><tr><td>How many of our 100 questions AI apps answer with “Raasta”</td><td>Our monthly check</td><td>Brand and trust questions first</td></tr><tr><td>Backlinks from other websites</td><td>Search Console (Links report)</td><td>A few new good-quality backlinks every month</td></tr><tr><td>Google reviews and rating</td><td>Google Business Profile</td><td>30+ reviews in 6 months, rating above 4.5</td></tr><tr><td>Pages that Google has found</td><td>Search Console, Bing Webmaster</td><td>All main pages within 4–6 weeks</td></tr></table><p>The first report after launch records our starting numbers.</p></div></section><section><div class="wrap"><span class="num">10</span><h2>Next steps</h2><ol class="steps"><li>Raasta reads the new pages and confirms the facts on the Golden Visa, NRI and calculator pages.</li><li>We put the new pages live and send them to Google and Bing.</li><li>Raasta sets up Google Business Profile, Search Console and Bing Webmaster, and gives us access.</li><li>Both teams decide who does the blog, Business Profile posts and review requests.</li><li>First monthly report, 4 weeks after launch.</li><li>Next work: more area guides (Dubai Marina, Downtown, Palm Jumeirah), comparison guides, the blog and Arabic pages.</li></ol></div></section></main>
+<footer><div class="wrap">Raasta Realty Real Estate Brokers L.L.C · RERA ORN 49429 · Office 103, Rasis Business Center, Al Barsha 1, Dubai · Report prepared December 2026</div></footer>
+<script type="application/json" id="chart-text">{"cov": {"labelW": 210, "title": "Raasta now has a page for {now} of {total} searches, up from {before}", "subtitle": "Searches with a Raasta page, by type of search", "before": "Before", "now": "Now", "track": "All searches of this type", "change": "{before} → {now} of {targets}", "same": "{now} of {targets}, no change", "note": "Sorted by the biggest jump. People searching “Raasta” already found the old site.", "cats": ["Golden Visa & residency", "Budget homes", "Areas", "Indian / overseas buyers", "Trust & best agency", "Off-plan & investment", "Costs & calculators", "Luxury", "Searching for “Raasta”"]}, "g": {"title": "SEO starts slowly, then grows faster: most results come after month 6", "subtitle": "Example shape only, not a promise of exact numbers", "phases": [["Google finds pages", "Months 1–2"], ["First rankings", "Months 3–4"], ["First leads", "Months 5–6"], ["Growing", "Months 7–12"]], "hover": "Month {month} (example)", "xlabel": "Months after launch", "ylabel": "Height = leads from Google and AI apps", "note": "Blog, reviews and backlinks add up here"}}</script>
+<script>
+(function () {
+  const C = JSON.parse(document.getElementById('chart-text').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text !== undefined) n.textContent = text; return n; };
+  const tip = (node, words) => { node.appendChild(el('title', {}, words)); return node; };
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+  // Search coverage: before -> now per category (counts from the keyword plan)
+  const cov = [[6,0,6],[12,0,6],[13,1,7],[8,0,5],[15,10,15],[15,2,6],[11,0,3],[10,2,4],[10,10,10]]
+    .map((v, i) => ({ category: C.cov.cats[i], targets: v[0], before: v[1], now: v[2] }));
+  const s1 = document.getElementById('coverage');
+  const sb = cov.reduce((s, r) => s + r.before, 0), sn = cov.reduce((s, r) => s + r.now, 0), st = cov.reduce((s, r) => s + r.targets, 0);
+  const maxT = Math.max(...cov.map(r => r.targets));
+  const x0 = C.cov.labelW, x1 = 590, X = v => x0 + v / maxT * (x1 - x0), Y = i => 112 + i * 32;
+  s1.appendChild(el('text', { x: 0, y: 22, 'font-size': 16, 'font-weight': 700, fill: '#0f172a' }, fill(C.cov.title, { now: sn, total: st, before: sb })));
+  s1.appendChild(el('text', { x: 0, y: 44, fill: '#64748b' }, C.cov.subtitle));
+  let lx = 0;
+  [[C.cov.before, '#94a3b8', 5], [C.cov.now, '#0d9488', 6]].forEach(([w, c, r]) => { s1.appendChild(el('circle', { cx: lx + 6, cy: 72, r, fill: c })); const tx = el('text', { x: lx + 18, y: 76, fill: '#64748b' }, w); s1.appendChild(tx); lx += 30 + w.length * 8.5; });
+  s1.appendChild(el('rect', { x: lx, y: 68, width: 26, height: 8, rx: 4, fill: '#e9eef3' }));
+  s1.appendChild(el('text', { x: lx + 34, y: 76, fill: '#64748b' }, C.cov.track));
+  cov.forEach((r, i) => {
+    const y = Y(i), up = r.now > r.before;
+    s1.appendChild(el('text', { x: 0, y: y + 4, fill: '#0f172a' }, r.category));
+    s1.appendChild(tip(el('rect', { x: x0, y: y - 4, width: X(r.targets) - x0, height: 8, rx: 4, fill: '#e9eef3' }), `${r.category}: ${r.targets}`));
+    s1.appendChild(el('line', { x1: X(r.before), x2: X(r.now), y1: y, y2: y, stroke: '#0d9488', 'stroke-opacity': 0.45, 'stroke-width': 2.5 }));
+    s1.appendChild(tip(el('circle', { cx: X(r.before), cy: y, r: 5, fill: '#94a3b8' }), `${r.category}: ${C.cov.before} ${r.before} / ${r.targets}`));
+    s1.appendChild(tip(el('circle', { cx: X(r.now), cy: y, r: 6.5, fill: '#0d9488', stroke: '#fff', 'stroke-width': 1.5 }), `${r.category}: ${C.cov.now} ${r.now} / ${r.targets}`));
+    s1.appendChild(el('text', { x: x1 + 16, y: y + 4, fill: up ? '#0f172a' : '#64748b', 'font-weight': up ? 600 : 400 },
+      up ? fill(C.cov.change, r) : fill(C.cov.same, r)));
+  });
+  s1.appendChild(el('text', { x: 0, y: 410, 'font-size': 11.5, fill: '#64748b' }, C.cov.note));
+
+  // What to expect: illustrative shape, not a forecast
+  const g = [0, 1, 3, 6, 11, 18, 27, 37, 48, 60, 72, 85, 100].map((index, month) => ({ month, index }));
+  const phases = [[0, 2], [2, 4], [4, 6], [6, 12]].map((v, i) => ({ from: v[0], to: v[1], name: C.g.phases[i][0], months: C.g.phases[i][1] }));
+  const s2 = document.getElementById('growth');
+  const gx0 = 24, gx1 = 736, yb = 340, yt = 140, X2 = m => gx0 + m / 12 * (gx1 - gx0), Y2 = v => yb - v / 100 * (yb - yt);
+  s2.appendChild(el('text', { x: 0, y: 22, 'font-size': 16, 'font-weight': 700, fill: '#0f172a' }, C.g.title));
+  s2.appendChild(el('text', { x: 0, y: 44, fill: '#64748b' }, C.g.subtitle));
+  phases.forEach((p, i) => {
+    s2.appendChild(el('rect', { x: X2(p.from), y: 70, width: X2(p.to) - X2(p.from), height: yb - 70, fill: i % 2 === 0 ? '#f1f5f9' : '#ffffff' }));
+    s2.appendChild(el('line', { x1: X2(p.from), x2: X2(p.from), y1: 70, y2: yb, stroke: '#e2e8f0' }));
+    s2.appendChild(el('text', { x: X2(p.from) + 8, y: 92, 'font-weight': 700, fill: '#0f172a' }, p.name));
+    s2.appendChild(el('text', { x: X2(p.from) + 8, y: 110, 'font-size': 11.5, fill: '#64748b' }, p.months));
+  });
+  const d = g.map((r, i) => `${i ? 'L' : 'M'}${X2(r.month)} ${Y2(r.index)}`).join('');
+  const defs = el('defs', {}), lg = el('linearGradient', { id: 'gfill', x1: 0, y1: 0, x2: 0, y2: 1 });
+  lg.appendChild(el('stop', { offset: '0%', 'stop-color': '#10b981', 'stop-opacity': 0.28 }));
+  lg.appendChild(el('stop', { offset: '100%', 'stop-color': '#10b981', 'stop-opacity': 0.02 }));
+  defs.appendChild(lg); s2.appendChild(defs);
+  s2.appendChild(el('path', { d: `${d}L${X2(12)} ${yb}L${X2(0)} ${yb}Z`, fill: 'url(#gfill)' }));
+  s2.appendChild(el('path', { d, fill: 'none', stroke: '#0d9488', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  g.forEach(r => s2.appendChild(tip(el('circle', { cx: X2(r.month), cy: Y2(r.index), r: 3.5, fill: '#0d9488' }), fill(C.g.hover, r))));
+  s2.appendChild(el('line', { x1: gx0, x2: gx1, y1: yb, y2: yb, stroke: '#94a3b8' }));
+  g.forEach(r => s2.appendChild(el('text', { x: X2(r.month), y: yb + 20, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#64748b' }, r.month)));
+  s2.appendChild(el('text', { x: gx1, y: yb + 42, 'text-anchor': 'end', 'font-size': 11.5, fill: '#64748b' }, C.g.xlabel));
+  s2.appendChild(el('text', { x: gx0, y: yb + 42, 'font-size': 11.5, fill: '#64748b' }, C.g.ylabel));
+  s2.appendChild(el('text', { x: X2(8) + 8, y: yb - 16, 'font-size': 11.5, fill: '#475569' }, C.g.note));
+})();
+</script>
+</body>
+</html>

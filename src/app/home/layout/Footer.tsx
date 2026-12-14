@@ -1,226 +1,284 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
+import Link from "next/link";
 import {
   Instagram,
   Linkedin,
   Facebook,
   Youtube,
-  ChevronRight,
   ArrowUpRight,
+  MapPin,
+  Phone,
+  Mail,
+  ShieldCheck,
+  HeartHandshake,
 } from "lucide-react";
+import { SITE } from "@/lib/site";
+import { TrackedLink } from "@/app/components/TrackedLink";
+
+const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Buy",
+    links: [
+      { label: "All Properties", href: "/properties" },
+      { label: "Affordable Off-Plan", href: "/properties/affordable-off-plan" },
+      { label: "Under AED 1 Million", href: "/properties/under-1-million-aed" },
+      { label: "Golden Visa Property", href: "/golden-visa-dubai-property" },
+      { label: "NRI Investors", href: "/nri-investment-dubai" },
+    ],
+  },
+  {
+    title: "Areas",
+    links: [
+      { label: "Business Bay", href: "/areas/business-bay" },
+      { label: "JVC", href: "/areas/jvc" },
+      { label: "Dubai Hills Estate", href: "/areas/dubai-hills" },
+      { label: "Dubai South", href: "/areas/dubai-south" },
+      { label: "Dubailand", href: "/areas/dubai-land" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Buyer Guides", href: "/guides" },
+      { label: "Developers", href: "/developers" },
+      { label: "Mortgage Calculator", href: "/tools/mortgage-calculator" },
+      { label: "DLD Fee Calculator", href: "/tools/dld-fee-calculator" },
+      { label: "Rental Yield Calculator", href: "/tools/rental-yield-calculator" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Why Raasta", href: "/why-raasta" },
+      { label: "Meet the Team", href: "/team" },
+      { label: "Careers", href: "/career" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
+
+const SOCIALS = [
+  { label: "Instagram", href: SITE.social.instagram, Icon: Instagram },
+  { label: "LinkedIn", href: SITE.social.linkedin, Icon: Linkedin },
+  { label: "Facebook", href: SITE.social.facebook, Icon: Facebook },
+  { label: "YouTube", href: SITE.social.youtube, Icon: Youtube },
+];
+
+const WhatsAppIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+    <path d="M12.05 21.5a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.32 11.32 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.33 11.33 0 0 0 5.43 1.38c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02" />
+  </svg>
+);
 
 export const Footer: React.FC = () => {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   return (
-    <footer className="relative w-full pt-20 pb-0 overflow-hidden font-sans">
-      {/* =========================================================================
-          BACKGROUND COMPOSITION (Iridescent Grid Theme)
-         ========================================================================= */}
-
-      {/* 1. Base Gradient */}
+    <footer className="relative w-full overflow-hidden bg-gradient-to-b from-white to-slate-100 pt-16 font-sans">
+      {/* Grid texture + soft glows */}
       <div
-        className="absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-0 opacity-40"
         style={{
-          background: "linear-gradient(to bottom, #ffffff 0%, #f1f5f9 100%)",
+          backgroundImage:
+            "linear-gradient(rgba(15,23,42,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.05) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+          maskImage: "linear-gradient(to bottom, transparent, black 25%, black 85%, transparent)",
         }}
       />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-[40vw] w-[40vw] rounded-full bg-emerald-200/40 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 top-40 h-[40vw] w-[40vw] rounded-full bg-cyan-200/40 blur-[120px]" />
 
-      {/* 2. Architectural Grid Pattern */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.4]"
-        style={{
-          backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px)`,
-          backgroundSize: "40px 40px",
-          maskImage:
-            "linear-gradient(to bottom, transparent, black 20%, black 90%, transparent)",
-        }}
-      ></div>
-
-      {/* 3. Soft Color Glows (Bottom focused) */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute -left-[10%] bottom-0 w-[50vw] h-[50vw] rounded-full blur-[120px] opacity-40 mix-blend-multiply"
-          style={{ background: "#e0e7ff" }} // Soft Indigo
-        />
-        <div
-          className="absolute -right-[10%] -bottom-[10%] w-[60vw] h-[60vw] rounded-full blur-[120px] opacity-30 mix-blend-multiply"
-          style={{ background: "#fce7f3" }} // Soft Pink
-        />
-      </div>
-
-      {/* 4. Noise Texture */}
-      <div
-        className="absolute inset-0 z-10 opacity-[0.03] mix-blend-overlay"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-        }}
-      ></div>
-
-      {/* =========================================================================
-          CONTENT
-         ========================================================================= */}
-
-      <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-12">
-        {/* Main Footer Content */}
-        <div
-          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-8 transition-all duration-1000 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-        >
-          {/* Column 1: Brand & Socials */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-2.5">
-              <img
-                src="/logo_black.svg"
-                alt="Raasta Realty Logo"
-                className="h-12 rounded-xl"
-              />
-            </div>
-            <p className="text-slate-500 text-sm leading-relaxed pr-4">
-              Premium real estate brokerage based in Dubai, specializing in
-              luxury residential and high-yield investment properties.
-            </p>
-            <div className="flex gap-3">
-              <a
-                href="https://www.instagram.com/raasta_realty"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-[#2EA8FF] hover:text-white hover:border-[#2EA8FF] transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1"
-              >
-                <Instagram size={18} />
-              </a>
-              <a
-                href="https://www.linkedin.com/company/raasta-realty/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-[#2EA8FF] hover:text-white hover:border-[#2EA8FF] transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1"
-              >
-                <Linkedin size={18} />
-              </a>
-              <a
-                href="https://www.facebook.com/people/Raasta-Realty/61582162074282/?mibextid=wwXIfr&rdid=C3beyC24lEyBtYdu&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17qQijEB4k%2F%3Fmibextid%3DwwXIfr%26ref%3D1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-[#2EA8FF] hover:text-white hover:border-[#2EA8FF] transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1"
-              >
-                <Facebook size={18} />
-              </a>
-              <a
-                href="https://youtube.com/@raastarealty?si=4pq1a5xN46XEPoKe"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-[#2EA8FF] hover:text-white hover:border-[#2EA8FF] transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1"
-              >
-                <Youtube size={18} />
-              </a>
-            </div>
-
-            {/* Email Contacts */}
-            <div className="space-y-2 mt-6">
-              <div className="text-sm">
-                <span className="text-slate-600 font-semibold">General: </span>
-                <a
-                  href="mailto:connect@raastarealty.com"
-                  className="text-[#2EA8FF] hover:underline transition-colors"
-                >
-                  connect@raastarealty.com
-                </a>
-              </div>
-              <div className="text-sm">
-                <span className="text-slate-600 font-semibold">Career: </span>
-                <a
-                  href="mailto:hr@raastarealty.com"
-                  className="text-[#2EA8FF] hover:underline transition-colors"
-                >
-                  hr@raastarealty.com
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 3: Company Links */}
-          <div>
-            <h4 className="font-bold text-slate-900 mb-6 text-lg">Company</h4>
-            <ul className="space-y-4 text-sm font-medium text-slate-500">
-              {[
-                { label: "About Us", href: "/about" },
-                { label: "Meet the Team", href: "/team" },
-                { label: "Properties", href: "/properties" },
-                { label: "RERA Compliance", href: "/rera" },
-                { label: "Careers", href: "/career" },
-                { label: "Contact", href: "/contact" },
-              ].map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="hover:text-[#2EA8FF] transition-colors"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Office Location */}
-          <div className="lg:pl-8">
-            <h4 className="font-bold text-slate-900 mb-6 text-lg">Location</h4>
-            <div className="space-y-4">
-              <div>
-                <p className="text-sm font-semibold text-slate-700 mb-2">
-                  Office
-                </p>
-                <p className="text-sm text-slate-500 leading-relaxed">
-                  Office 103, 1st Floor, Rasis Business Center
-                  <br />
-                  Al Barsha 1, Dubai, UAE
-                </p>
-              </div>
-              <a
-                href="https://www.google.com/maps/dir/?api=1&destination=Raasta+Realty+Office+No+103+Al+Barsha+1+Al+Barsha+First+Dubai+UAE"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#2EA8FF] hover:underline transition-colors"
-              >
-                View on Map
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-slate-200/60 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-slate-400">
-          <p>&copy; {new Date().getFullYear()} Raasta Realty Real Estate Brokers L.L.C · RERA ORN 49429. All rights reserved.</p>
-          <div className="flex gap-8">
-            <a
-              href="/privacy"
-              className="hover:text-[#2EA8FF] transition-colors"
-            >
-              Privacy Policy
-            </a>
-            <a href="/terms" className="hover:text-[#2EA8FF] transition-colors">
-              Terms of Service
-            </a>
-            <a href="/rera" className="hover:text-[#2EA8FF] transition-colors">
-              RERA Info
-            </a>
-          </div>
-        </div>
-
-        {/* Animated Brand Marquee */}
-        <div className="relative w-screen left-1/2 right-1/2 -mx-[50vw] bottom-[-20px] md:bottom-[-50px] overflow-hidden border-t border-slate-200/60">
-          <div className="flex whitespace-nowrap animate-marquee">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="flex items-center">
-                <span className="text-9xl md:text-[10rem] lg:text-[20rem] font-bold text-transparent bg-clip-text bg-linear-to-r from-emerald-500/20 via-teal-500/20 to-cyan-500/20  tracking-tighter px-12">
-                  Raasta Realty
+      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-12">
+        {/* ---------- CTA band ---------- */}
+        <div className="relative overflow-hidden rounded-[2rem] bg-slate-900 px-8 py-10 md:px-12 md:py-12">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-emerald-500/30 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
+          <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="max-w-xl">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-400">
+                Free consultation
+              </p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-white md:text-4xl">
+                Find the right property in Dubai,{" "}
+                <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 bg-clip-text text-transparent">
+                  with honest advice.
                 </span>
+              </h2>
+              <p className="mt-3 text-slate-300">
+                Talk to a Raasta consultant in English, Arabic, Hindi, Urdu or Malayalam.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <TrackedLink
+                href={SITE.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                event="click_whatsapp"
+                eventProps={{ location: "footer_cta" }}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3.5 text-sm font-bold text-white transition hover:brightness-110"
+              >
+                <WhatsAppIcon />
+                WhatsApp us
+              </TrackedLink>
+              <TrackedLink
+                href={`tel:${SITE.phone}`}
+                event="click_call"
+                eventProps={{ location: "footer_cta" }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+              >
+                <Phone size={16} />
+                {SITE.phoneDisplay}
+              </TrackedLink>
+            </div>
+          </div>
+        </div>
+
+        {/* ---------- Brand + link columns ---------- */}
+        <div className="grid gap-12 py-16 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo_black.svg" alt="Raasta Realty" className="h-12 w-auto" />
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-500">
+              A RERA-licensed real estate consultancy in Dubai, helping end-users, investors and NRI
+              buyers find off-plan and ready homes they can trust.
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700">
+                <ShieldCheck size={14} className="text-emerald-600" />
+                RERA ORN {SITE.orn}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700">
+                <HeartHandshake size={14} className="text-emerald-600" />
+                6% of commission to charity
+              </span>
+            </div>
+
+            <div className="mt-6 flex gap-3">
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Raasta Realty on ${label}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2EA8FF] hover:bg-[#2EA8FF] hover:text-white"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <nav
+            aria-label="Footer"
+            className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-8"
+          >
+            {COLUMNS.map((col) => (
+              <div key={col.title}>
+                <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-900">
+                  {col.title}
+                </h3>
+                <ul className="mt-5 space-y-3 text-sm text-slate-500">
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="transition-colors hover:text-[#2EA8FF]">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
+          </nav>
+        </div>
+
+        {/* ---------- Contact cards ---------- */}
+        <div className="grid gap-4 md:grid-cols-3">
+          <a
+            href={SITE.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex gap-4 rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur transition hover:border-emerald-300"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+              <MapPin size={18} />
+            </span>
+            <span className="text-sm">
+              <span className="block font-bold text-slate-900">Visit our office</span>
+              <span className="mt-1 block leading-relaxed text-slate-500">
+                Office 103, 1st Floor, Rasis Business Center, Al Barsha 1, Dubai
+              </span>
+              <span className="mt-2 inline-flex items-center gap-1 font-semibold text-[#2EA8FF]">
+                Get directions <ArrowUpRight size={14} />
+              </span>
+            </span>
+          </a>
+
+          <div className="flex gap-4 rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+              <Phone size={18} />
+            </span>
+            <span className="text-sm">
+              <span className="block font-bold text-slate-900">Call us</span>
+              <TrackedLink
+                href={`tel:${SITE.phone}`}
+                event="click_call"
+                eventProps={{ location: "footer_mobile" }}
+                className="mt-1 block text-slate-500 hover:text-[#2EA8FF]"
+              >
+                Mobile / WhatsApp: <span className="whitespace-nowrap">{SITE.phoneDisplay}</span>
+              </TrackedLink>
+              <TrackedLink
+                href={`tel:${SITE.landline}`}
+                event="click_call"
+                eventProps={{ location: "footer_landline" }}
+                className="mt-1 block text-slate-500 hover:text-[#2EA8FF]"
+              >
+                Office: <span className="whitespace-nowrap">{SITE.landlineDisplay}</span>
+              </TrackedLink>
+            </span>
           </div>
+
+          <div className="flex gap-4 rounded-2xl border border-slate-200 bg-white/80 p-5 backdrop-blur">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+              <Mail size={18} />
+            </span>
+            <span className="text-sm">
+              <span className="block font-bold text-slate-900">Email us</span>
+              <a href={`mailto:${SITE.email}`} className="mt-1 block text-slate-500 hover:text-[#2EA8FF]">
+                {SITE.email}
+              </a>
+              <a href={`mailto:${SITE.careersEmail}`} className="mt-1 block text-slate-500 hover:text-[#2EA8FF]">
+                Careers: {SITE.careersEmail}
+              </a>
+            </span>
+          </div>
+        </div>
+
+        {/* ---------- Bottom bar ---------- */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 py-6 text-xs font-medium text-slate-400 md:flex-row">
+          <p className="text-center md:text-left">
+            &copy; {new Date().getFullYear()} {SITE.legalName} · RERA ORN {SITE.orn}. All rights reserved.
+          </p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 whitespace-nowrap">
+            <Link href="/privacy" className="transition-colors hover:text-[#2EA8FF]">Privacy Policy</Link>
+            <Link href="/terms" className="transition-colors hover:text-[#2EA8FF]">Terms of Service</Link>
+            <Link href="/rera" className="transition-colors hover:text-[#2EA8FF]">RERA Compliance</Link>
+          </div>
+        </div>
+      </div>
+
+      {/* ---------- Brand marquee ---------- */}
+      <div className="relative -mb-6 overflow-hidden border-t border-slate-200/60 md:-mb-12" aria-hidden="true">
+        <div className="flex animate-marquee whitespace-nowrap">
+          {[...Array(3)].map((_, i) => (
+            <span
+              key={i}
+              className="bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-cyan-500/20 bg-clip-text px-12 text-8xl font-bold tracking-tighter text-transparent md:text-[9rem] lg:text-[14rem]"
+            >
+              Raasta Realty
+            </span>
+          ))}
         </div>
       </div>
     </footer>

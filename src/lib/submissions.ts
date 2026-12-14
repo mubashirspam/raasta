@@ -7,7 +7,7 @@ interface ContactFormData {
   phone: string;
   purpose: "investment" | "career";
   budgetRange: string;
-  source: "contact_form" | "contact_modal";
+  source: "contact_form" | "contact_modal" | "landing_page" | "guide_page";
 }
 
 interface ConsultationFormData {

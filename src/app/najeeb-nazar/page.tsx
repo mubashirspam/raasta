@@ -39,7 +39,7 @@ type FeaturedProperty = {
 
 function intro(m: TeamMember) {
   const role = m.role || "Team Leader";
-  return `${DISPLAY_NAME} is a ${role} and part of the founding team at ${SITE.name}, a RERA-licensed real estate brokerage in Dubai (ORN ${SITE.orn}). ${FIRST_NAME} leads a team that helps end-users, investors and overseas buyers find off-plan and ready property across Dubai and Sharjah.`;
+  return `${DISPLAY_NAME} is a ${role} and part of the founding team at ${SITE.name} in Al Barsha, Dubai. ${FIRST_NAME} leads a team that helps end-users, investors and overseas buyers find off-plan and ready property across Dubai and Sharjah.`;
 }
 
 // Second paragraph used in "Meet Najeeb" until a bio is added in Sanity
@@ -53,16 +53,20 @@ function faqs(m: TeamMember) {
   const list = [
     {
       q: `Who is ${DISPLAY_NAME}?`,
-      a: `${m.name.trim()} (${DISPLAY_NAME}) is a ${role} in the founding team of ${SITE.name}, a RERA-licensed real estate brokerage based in Al Barsha, Dubai (ORN ${SITE.orn}).`,
+      a: `${m.name.trim()} (${DISPLAY_NAME}) is a ${role} in the founding team of ${SITE.name}, based in Al Barsha, Dubai.`,
     },
     {
       q: `How can I contact ${DISPLAY_NAME}?`,
       a: `You can message ${FIRST_NAME} on WhatsApp from this page, use the enquiry form below, or call ${SITE.name} on ${SITE.phoneDisplay}. You can also email ${SITE.email}.`,
     },
-    {
-      q: `Is ${DISPLAY_NAME} part of a licensed brokerage?`,
-      a: `Yes. ${FIRST_NAME} works at ${SITE.name}, which is registered with RERA and the Dubai Land Department under ORN ${SITE.orn}.${m.reraBrn ? ` ${FIRST_NAME}'s Broker Registration Number (BRN) is ${m.reraBrn}, which you can verify in the DubaiREST app.` : ""}`,
-    },
+    ...(m.reraBrn
+      ? [
+          {
+            q: `What is ${DISPLAY_NAME}'s RERA BRN?`,
+            a: `${FIRST_NAME}'s Broker Registration Number (BRN) is ${m.reraBrn}. You can verify it in the Dubai Land Department's DubaiREST app.`,
+          },
+        ]
+      : []),
     {
       q: `What can ${FIRST_NAME}'s team help me with?`,
       a: `Buying off-plan and ready apartments, villas and townhouses in Dubai and Sharjah, comparing payment plans, property for the UAE Golden Visa, and support for NRI and overseas buyers from enquiry to handover.`,
@@ -86,7 +90,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!m) return { title: DISPLAY_NAME, robots: { index: false } };
   const role = m.role || "Team Leader";
   const title = `${DISPLAY_NAME}, ${role} at Raasta Realty Dubai`;
-  const description = `${DISPLAY_NAME} is a ${role} in Raasta Realty's founding team (RERA ORN ${SITE.orn}). Off-plan, ready homes and Golden Visa property in Dubai. WhatsApp ${FIRST_NAME}.`;
+  const description = `${DISPLAY_NAME} is a ${role} in Raasta Realty's founding team. Off-plan, ready homes and Golden Visa property in Dubai. WhatsApp ${FIRST_NAME}.`;
   const img = imageOf(m, 1200);
   return {
     title: { absolute: title },
@@ -156,7 +160,7 @@ export default async function NajeebPage() {
     { value: "Founding", label: "Team member" },
     { value: role, label: "At Raasta Realty" },
     ...(m.yearsExperience ? [{ value: `${m.yearsExperience}+ yrs`, label: "In real estate" }] : []),
-    { value: SITE.orn, label: "RERA ORN" },
+    { value: "Dubai", label: "Based in Al Barsha" },
   ].slice(0, 4);
 
   const person = {
@@ -274,8 +278,8 @@ export default async function NajeebPage() {
             )}
             {/* floating chips */}
             <div className="absolute left-0 top-1/3 hidden rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 backdrop-blur md:block">
-              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Brokerage</div>
-              <div className="text-sm font-black text-slate-900">RERA ORN {SITE.orn}</div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Based in</div>
+              <div className="text-sm font-black text-slate-900">Al Barsha, Dubai</div>
             </div>
             <div className="absolute bottom-16 right-0 hidden rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 backdrop-blur md:block">
               <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Giving back</div>
@@ -328,7 +332,7 @@ export default async function NajeebPage() {
                   ...(m.reraBrn ? [{ label: "RERA BRN", value: m.reraBrn }] : []),
                   ...(m.languages?.length ? [{ label: "Languages", value: m.languages.join(", ") }] : []),
                   ...(m.areasServed?.length ? [{ label: "Areas covered", value: m.areasServed.join(", ") }] : []),
-                  { label: "Brokerage", value: `${SITE.name} · ORN ${SITE.orn}` },
+                  { label: "Company", value: SITE.name },
                 ].map((f) => (
                   <div key={f.label} className="rounded-2xl border border-slate-200 bg-white px-5 py-4">
                     <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">{f.label}</dt>

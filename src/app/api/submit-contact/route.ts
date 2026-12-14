@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createContactSubmission } from "@/lib/submissions";
+import { sendMetaLead } from "@/lib/metaCapi";
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,6 +16,7 @@ export async function POST(request: NextRequest) {
       budgetRange,
       source,
       attribution,
+      eventId,
     } = body;
 
     if (!fullName || !email || !phone || !purpose || !source) {
@@ -48,6 +50,19 @@ export async function POST(request: NextRequest) {
     if (!result.success) {
       return NextResponse.json({ error: result.error }, { status: 500 });
     }
+
+    // Server-side Meta Lead (no-op until META_CAPI_TOKEN is set)
+    await sendMetaLead({
+      eventId: typeof eventId === "string" ? eventId.slice(0, 100) : undefined,
+      email,
+      phone: `${countryCode || "+971"}${phone}`,
+      firstName: String(fullName).split(" ")[0],
+      ip: ipAddress.split(",")[0].trim(),
+      userAgent,
+      pageUrl: attribution?.pageUrl || request.headers.get("referer") || undefined,
+      fbp: request.cookies.get("_fbp")?.value,
+      fbc: request.cookies.get("_fbc")?.value,
+    });
 
     return NextResponse.json({
       success: true,
